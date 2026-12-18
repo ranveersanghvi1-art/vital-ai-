@@ -1,0 +1,946 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VITAL AI | Healthy Lifestyle Intelligence</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#07130f;
+    color:#f2fff8;
+    overflow-x:hidden;
+}
+
+:root{
+    --green:#38e6a5;
+    --light:#a2ffd8;
+    --panel:#10241d;
+    --text:#d5e9df;
+    --border:#245b45;
+}
+
+header{
+    background:linear-gradient(135deg,#06130f,#103c2d,#07130f);
+    padding:45px 20px;
+    text-align:center;
+    border-bottom:1px solid var(--border);
+}
+
+.logo{
+    font-size:43px;
+    letter-spacing:5px;
+    color:var(--green);
+    font-weight:bold;
+    text-shadow:0 0 20px #38e6a577;
+}
+
+.tagline{
+    margin-top:12px;
+    font-size:17px;
+    color:#d4f7e6;
+}
+
+.header-text{
+    max-width:750px;
+    margin:20px auto 0;
+    line-height:1.8;
+    color:#c0d9cc;
+}
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:#091912;
+    padding:16px;
+    display:flex;
+    justify-content:center;
+    gap:28px;
+    flex-wrap:wrap;
+    border-bottom:1px solid var(--border);
+}
+
+nav a{
+    text-decoration:none;
+    color:#e4fff0;
+    font-size:14px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:var(--green);
+}
+
+.container{
+    width:92%;
+    max-width:1150px;
+    margin:auto;
+}
+
+.hero{
+    padding:55px 15px;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:36px;
+    color:var(--green);
+    margin-bottom:18px;
+}
+
+.hero p{
+    max-width:780px;
+    margin:auto;
+    line-height:1.9;
+    color:var(--text);
+}
+
+.section-title{
+    font-size:29px;
+    color:var(--green);
+    margin-bottom:12px;
+}
+
+.section-subtitle{
+    color:#b8d4c5;
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+.panel{
+    background:linear-gradient(145deg,#11271e,#0c1d16);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:28px;
+    margin:28px 0;
+    box-shadow:0 10px 35px #0004;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.topic-card{
+    background:#10261d;
+    border:1px solid #285941;
+    border-radius:16px;
+    padding:22px;
+    transition:.3s;
+}
+
+.topic-card:hover{
+    transform:translateY(-5px);
+    border-color:var(--green);
+    box-shadow:0 0 22px #38e6a522;
+}
+
+.topic-icon{
+    font-size:35px;
+    margin-bottom:15px;
+}
+
+.topic-card h3{
+    color:var(--light);
+    margin-bottom:10px;
+    font-size:19px;
+}
+
+.topic-card p{
+    color:#c4d9cd;
+    line-height:1.7;
+    font-size:14px;
+}
+
+.topic-card button{
+    margin-top:17px;
+}
+
+button{
+    background:linear-gradient(90deg,#20b981,#53e5ae);
+    color:#052418;
+    border:none;
+    padding:13px 18px;
+    border-radius:9px;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:14px;
+}
+
+button:hover{
+    opacity:.85;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:15px;
+    border-radius:10px;
+    border:1px solid #6b9c80;
+    background:#eaf8ef;
+    color:#10271b;
+    font-size:15px;
+    margin-top:10px;
+}
+
+textarea{
+    min-height:115px;
+    resize:vertical;
+}
+
+label{
+    display:block;
+    color:var(--light);
+    margin-top:16px;
+}
+
+.result{
+    display:none;
+    margin-top:25px;
+    background:#0b1d15;
+    border:1px solid #367c58;
+    border-radius:14px;
+    padding:25px;
+}
+
+.result h2{
+    color:var(--green);
+    margin-bottom:15px;
+}
+
+.info-box{
+    background:#142d21;
+    border-left:4px solid var(--green);
+    padding:19px;
+    border-radius:9px;
+    margin:15px 0;
+}
+
+.info-box h3{
+    color:var(--light);
+    margin-bottom:10px;
+}
+
+.info-box p{
+    color:#e0eee5;
+    line-height:1.8;
+}
+
+.info-box ul{
+    padding-left:23px;
+    color:#e0eee5;
+    line-height:1.9;
+}
+
+.checklist{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:14px;
+    margin-top:20px;
+}
+
+.check-item{
+    padding:15px;
+    background:#142d21;
+    border-radius:10px;
+    border:1px solid #2d6549;
+    line-height:1.6;
+}
+
+.check-item input{
+    width:auto;
+    margin-right:10px;
+}
+
+.progress{
+    background:#253b30;
+    height:14px;
+    border-radius:20px;
+    margin-top:20px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#20bd85,#a0ffce);
+    transition:.3s;
+}
+
+.faq-item{
+    background:#142a20;
+    border:1px solid #2b6046;
+    padding:18px;
+    border-radius:10px;
+    margin:12px 0;
+}
+
+.faq-item h3{
+    color:var(--light);
+    margin-bottom:9px;
+}
+
+.faq-item p{
+    color:#d6e7dc;
+    line-height:1.7;
+}
+
+.chat-message{
+    background:#173526;
+    padding:17px;
+    border-radius:12px;
+    margin:12px 0;
+    line-height:1.8;
+    white-space:pre-line;
+}
+
+.warning{
+    border-left-color:#ffc65c;
+}
+
+footer{
+    text-align:center;
+    background:#06110c;
+    padding:35px 15px;
+    margin-top:50px;
+    color:#a9c8b7;
+    line-height:2;
+}
+
+footer strong{
+    color:var(--green);
+    font-size:21px;
+}
+
+@media(max-width:600px){
+    .logo{font-size:32px}
+    .hero h1{font-size:28px}
+    .section-title{font-size:24px}
+    nav{gap:15px}
+    .panel{padding:19px}
+}
+</style>
+</head>
+
+<body>
+
+<header id="top">
+    <div class="logo">VITAL AI</div>
+    <p class="tagline">HEALTHY LIFESTYLE INTELLIGENCE</p>
+    <p class="header-text">
+        Discover the science of healthy living.
+        Learn about physical wellness, mental well-being,
+        daily habits, nutrition, sleep and much more.
+        Build knowledge for a healthier future.
+    </p>
+</header>
+
+<nav>
+    <a href="index.html">HOME</a>
+    <a href="#topics">TOPICS</a>
+    <a href="#daily">DAILY CHECKLIST</a>
+    <a href="#ask">ASK VITAL AI</a>
+    <a href="#faq">FAQ</a>
+</nav>
+
+<main class="container">
+
+<section class="hero">
+    <h1>Build a Healthier Lifestyle</h1>
+    <p>
+        A healthy lifestyle is not about perfection.
+        It is about developing positive habits that support
+        your body, mind and everyday life.
+        Explore the topics below and discover how small,
+        consistent habits can make a difference.
+    </p>
+</section>
+
+<section class="panel" id="topics">
+    <h2 class="section-title">Explore 15 Wellness Topics</h2>
+    <p class="section-subtitle">
+        Select any topic to discover its meaning, importance,
+        benefits, healthy habits and common mistakes.
+    </p>
+
+    <input type="search" id="topicSearch"
+    placeholder="Search topics... e.g. sleep, exercise, water"
+    oninput="searchTopics()">
+
+    <div class="grid" id="topicGrid"></div>
+</section>
+
+<section class="panel" id="details">
+    <h2 class="section-title">Lifestyle Knowledge Centre</h2>
+    <p class="section-subtitle">
+        Choose a topic from the library to see its complete explanation here.
+    </p>
+
+    <div id="topicResult" class="result">
+        <h2 id="detailTitle"></h2>
+        <div id="detailContent"></div>
+    </div>
+
+    <p id="emptyDetails" style="color:#b9d3c4">
+        No topic selected yet. Select a topic above to begin learning.
+    </p>
+</section>
+
+<section class="panel" id="daily">
+    <h2 class="section-title">My Daily Wellness Checklist</h2>
+    <p class="section-subtitle">
+        Use this checklist to reflect on your daily habits.
+        It is not a medical score or a competition.
+    </p>
+
+    <div class="checklist" id="checklist">
+        <label class="check-item"><input type="checkbox"> I followed a regular sleep routine.</label>
+        <label class="check-item"><input type="checkbox"> I drank water throughout the day.</label>
+        <label class="check-item"><input type="checkbox"> I included enjoyable movement.</label>
+        <label class="check-item"><input type="checkbox"> I ate a variety of nourishing foods.</label>
+        <label class="check-item"><input type="checkbox"> I took breaks from screens.</label>
+        <label class="check-item"><input type="checkbox"> I maintained personal hygiene.</label>
+        <label class="check-item"><input type="checkbox"> I spent time on a hobby I enjoy.</label>
+        <label class="check-item"><input type="checkbox"> I connected with family or friends.</label>
+        <label class="check-item"><input type="checkbox"> I made time to relax.</label>
+        <label class="check-item"><input type="checkbox"> I paid attention to my feelings.</label>
+    </div>
+
+    <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <p id="progressText" style="margin-top:12px">
+        0 habits checked.
+    </p>
+
+    <button onclick="resetChecklist()">Reset Checklist</button>
+</section>
+
+<section class="panel" id="ask">
+    <h2 class="section-title">Ask VITAL AI</h2>
+    <p class="section-subtitle">
+        Ask questions about healthy lifestyle topics.
+        The educational knowledge bank will find the closest matching topic.
+    </p>
+
+    <label for="question">Your question</label>
+    <textarea id="question"
+    placeholder="Example: Why is sleep important for students?"></textarea>
+
+    <button onclick="askVital()">ASK VITAL AI →</button>
+
+    <div id="chatResult" class="result">
+        <h2>VITAL AI Response</h2>
+        <div class="chat-message" id="chatAnswer"></div>
+    </div>
+
+    <div class="info-box">
+        <h3>Try asking:</h3>
+        <ul>
+            <li>Why is sleep important?</li>
+            <li>What are the benefits of exercise?</li>
+            <li>Why should we drink water?</li>
+            <li>How can I improve my daily routine?</li>
+            <li>How can I take care of my mental well-being?</li>
+            <li>Why is personal hygiene important?</li>
+        </ul>
+    </div>
+</section>
+
+<section class="panel" id="faq">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+        <h3>1. What is a healthy lifestyle?</h3>
+        <p>
+            A healthy lifestyle means following habits that support
+            physical health, mental well-being and everyday functioning.
+        </p>
+    </div>
+
+    <div class="faq-item">
+        <h3>2. Why is sleep important?</h3>
+        <p>
+            Sleep supports memory, concentration, growth, recovery
+            and emotional well-being.
+        </p>
+    </div>
+
+    <div class="faq-item">
+        <h3>3. Why should we exercise?</h3>
+        <p>
+            Physical activity supports heart health, muscles,
+            coordination, mood and general fitness.
+        </p>
+    </div>
+
+    <div class="faq-item">
+        <h3>4. How can we maintain good hygiene?</h3>
+        <p>
+            Wash hands, brush teeth, bathe regularly,
+            wear clean clothes and follow safe food practices.
+        </p>
+    </div>
+
+    <div class="faq-item">
+        <h3>5. How can we maintain mental well-being?</h3>
+        <p>
+            Stay connected with supportive people, enjoy hobbies,
+            take breaks and talk to someone trusted when needed.
+        </p>
+    </div>
+
+    <div class="faq-item">
+        <h3>6. Is screen time always bad?</h3>
+        <p>
+            No. Screens can support education and communication.
+            A balanced routine should also include sleep,
+            movement, hobbies and time away from devices.
+        </p>
+    </div>
+
+    <div class="faq-item">
+        <h3>7. How much water should everyone drink?</h3>
+        <p>
+            Fluid needs vary with age, activity, weather and health.
+            Drink regularly and follow professional advice if you
+            have a condition that affects fluid needs.
+        </p>
+    </div>
+
+    <div class="faq-item">
+        <h3>8. Does healthy living mean following a strict diet?</h3>
+        <p>
+            No. Healthy living includes a varied and balanced
+            approach to food. Extreme restrictions are not necessary.
+        </p>
+    </div>
+</section>
+
+<section class="panel">
+    <h2 class="section-title">Important Health Information</h2>
+    <div class="info-box warning">
+        <p>
+            VITAL AI is an educational project, not a medical service.
+            It does not diagnose conditions, prescribe medicines,
+            or create personal treatment plans. Individual health
+            needs differ. For personal health concerns, speak with
+            a trusted adult and a qualified healthcare professional.
+        </p>
+    </div>
+</section>
+
+<a href="#top" style="color:#8ff5cf;text-decoration:none">
+    ↑ Back to Top
+</a>
+
+</main>
+
+<footer>
+    <strong>VITAL AI</strong>
+    <p>Your Health. Your Future.</p>
+    <p>Healthy habits. Stronger tomorrow.</p>
+    <p>© 2026 VITAL AI Educational Project</p>
+</footer>
+
+<script>
+
+const topics = {
+
+sleep:{
+icon:"🌙",
+name:"Sleep and Rest",
+short:"Discover why sleep is essential for the brain and body.",
+what:"Sleep is a natural state of rest in which the brain and body recover. It plays an important role in memory, learning, emotional regulation, growth and general health.",
+importance:"Sleep supports brain development, concentration, memory, immune function and physical recovery. It also helps regulate mood and daily energy.",
+benefits:["Supports learning and memory.","Helps the body recover.","Supports emotional well-being.","Helps maintain a regular daily rhythm."],
+habits:["Keep a consistent sleep and wake routine.","Create a quiet and comfortable sleeping environment.","Reduce stimulating screen activities before bedtime.","Avoid late-night caffeine.","Make enough time for sleep."],
+mistakes:["Frequently changing sleep schedules.","Using devices late into the night.","Ignoring ongoing sleep difficulties."],
+facts:["Sleep is important for both the brain and body.","Sleep needs vary with age.","Good sleep is part of overall wellness."]
+},
+
+exercise:{
+icon:"🏃",
+name:"Physical Activity",
+short:"Understand movement, sports and physical fitness.",
+what:"Physical activity includes walking, cycling, swimming, dancing, playing sports and other movements that use muscles and require energy.",
+importance:"Movement supports the heart, muscles, bones, coordination, balance and mental well-being. Enjoyable activity can also provide opportunities to connect with others.",
+benefits:["Supports heart and muscle health.","Develops coordination and strength.","Supports mood and sleep.","Can make daily activities easier."],
+habits:["Choose activities you enjoy.","Take movement breaks during long study sessions.","Play outdoor games safely.","Balance activity with rest.","Try different activities to discover your interests."],
+mistakes:["Ignoring pain or exhaustion.","Doing activities without suitable safety precautions.","Thinking exercise must always be intense."],
+facts:["Walking is physical activity.","Sports can support teamwork.","Rest and recovery are also important."]
+},
+
+water:{
+icon:"💧",
+name:"Hydration",
+short:"Learn why water is important for body functions.",
+what:"Hydration means maintaining enough fluid in the body. Water supports temperature regulation, digestion, circulation and many other body processes.",
+importance:"The body uses water to transport nutrients, regulate temperature and remove waste. Fluid needs vary between people.",
+benefits:["Supports normal body functions.","Helps regulate body temperature.","Supports digestion.","Replaces fluid lost during activity."],
+habits:["Drink water regularly throughout the day.","Carry a reusable water bottle.","Drink more when conditions or activity increase fluid needs.","Choose water often instead of sugary drinks."],
+mistakes:["Ignoring thirst for long periods.","Assuming everyone needs exactly the same amount.","Relying only on sugary drinks."],
+facts:["Water is essential for life.","Food also contributes to fluid intake.","Fluid needs vary with weather and activity."]
+},
+
+mental:{
+icon:"🧠",
+name:"Mental Well-being",
+short:"Explore emotions, stress and emotional health.",
+what:"Mental well-being involves how people think, feel, manage challenges, build relationships and participate in everyday life.",
+importance:"Mental well-being is connected to learning, relationships, confidence, emotional awareness and the ability to cope with challenges.",
+benefits:["Supports healthy relationships.","Helps with learning and concentration.","Encourages emotional awareness.","Supports everyday coping skills."],
+habits:["Talk to someone trustworthy when worried.","Make time for hobbies and relaxation.","Stay connected with supportive people.","Take reasonable breaks.","Ask for help when stress feels difficult to manage."],
+mistakes:["Ignoring feelings.","Comparing yourself constantly with others.","Believing that asking for help is weakness."],
+facts:["Everyone experiences different emotions.","Mental health is part of overall health.","Support is available when someone is struggling."]
+},
+
+hygiene:{
+icon:"🧼",
+name:"Personal Hygiene",
+short:"Learn cleanliness and everyday infection prevention.",
+what:"Personal hygiene refers to habits that help keep the body clean and reduce the spread of germs.",
+importance:"Good hygiene supports skin health, oral health, cleanliness and infection prevention.",
+benefits:["Helps reduce the spread of infections.","Supports oral health.","Keeps hands and body clean.","Encourages healthy routines."],
+habits:["Wash hands with soap and water.","Brush teeth twice daily.","Bathe regularly.","Wear clean clothes.","Cover coughs and sneezes."],
+mistakes:["Not washing hands before eating.","Sharing personal hygiene items.","Ignoring dental care."],
+facts:["Handwashing is an important infection-prevention measure.","Germs can spread through contaminated hands.","Oral hygiene supports healthy teeth and gums."]
+},
+
+food:{
+icon:"🥗",
+name:"Balanced Eating",
+short:"Understand food variety and essential nutrients.",
+what:"A balanced diet includes a variety of foods that provide energy and nutrients needed for growth, development and everyday body functions.",
+importance:"Food provides carbohydrates, proteins, fats, vitamins, minerals and fibre. Different foods contribute different nutrients.",
+benefits:["Provides energy.","Supports growth and development.","Provides essential nutrients.","Supports normal body functions."],
+habits:["Eat a variety of fruits and vegetables.","Include different sources of protein.","Include grains and other nourishing foods.","Enjoy regular meals.","Choose variety rather than extreme restrictions."],
+mistakes:["Skipping meals regularly.","Following extreme food restrictions.","Believing one food provides every nutrient."],
+facts:["No single food contains everything the body needs.","Food variety matters.","Nutritional needs vary with age and health."]
+},
+
+posture:{
+icon:"🪑",
+name:"Good Posture",
+short:"Learn comfortable sitting, standing and movement.",
+what:"Posture describes how the body is positioned while sitting, standing, lying down and moving.",
+importance:"Comfortable posture and changing positions can help reduce unnecessary strain during study, work and daily activities.",
+benefits:["Supports comfortable movement.","Can reduce unnecessary strain.","Helps during desk activities."],
+habits:["Use a comfortable chair and desk.","Keep screens at a suitable viewing height.","Change positions regularly.","Take movement breaks.","Adjust your study space for comfort."],
+mistakes:["Sitting in one position for too long.","Ignoring discomfort.","Using an uncomfortable screen position."],
+facts:["There is no single perfect posture for every moment.","Movement breaks are useful.","Comfort and flexibility matter."]
+},
+
+screen:{
+icon:"📱",
+name:"Healthy Screen Habits",
+short:"Explore balanced technology use.",
+what:"Healthy screen habits mean using digital devices in ways that leave enough time for sleep, movement, learning, relationships and other activities.",
+importance:"Technology can help people learn and communicate, but long periods without breaks may contribute to eye discomfort and interfere with sleep or other activities.",
+benefits:["Supports a balanced daily routine.","Creates time for other hobbies.","Encourages regular breaks.","Supports sleep routines."],
+habits:["Take regular screen breaks.","Keep a comfortable viewing distance.","Avoid letting devices interrupt sleep.","Balance screen activities with movement.","Use devices safely and responsibly."],
+mistakes:["Using screens continuously without breaks.","Allowing devices to replace sleep.","Using screens while crossing roads."],
+facts:["Screens can be useful learning tools.","Balance matters more than labelling all screen use as bad.","Outdoor and offline activities are valuable."]
+},
+
+sun:{
+icon:"☀️",
+name:"Sun Protection",
+short:"Learn how to protect skin from excessive UV exposure.",
+what:"Sun protection involves reducing excessive exposure to ultraviolet radiation from sunlight.",
+importance:"Too much UV exposure can cause sunburn and increase the risk of skin damage over time.",
+benefits:["Helps prevent sunburn.","Reduces excessive UV exposure.","Supports long-term skin health."],
+habits:["Use suitable broad-spectrum sunscreen as directed.","Wear protective clothing and a hat.","Seek shade when sunlight is strongest.","Follow local sun-safety advice."],
+mistakes:["Assuming clouds block all UV radiation.","Using expired sunscreen.","Looking directly at the sun."],
+facts:["UV radiation can affect skin even on cloudy days.","Protective clothing is useful.","Never look directly at the sun."]
+},
+
+routine:{
+icon:"📅",
+name:"Daily Routine",
+short:"Build a balanced routine for study and life.",
+what:"A daily routine is a general structure for activities such as studying, meals, sleep, recreation, movement and social time.",
+importance:"A realistic routine can help organise responsibilities while leaving enough time for rest and enjoyable activities.",
+benefits:["Supports organisation.","Creates time for learning and rest.","Encourages consistency.","Makes room for hobbies."],
+habits:["Plan realistic study periods.","Make time for meals and sleep.","Include enjoyable activity.","Allow flexibility.","Keep time for family and friends."],
+mistakes:["Planning every minute without breaks.","Ignoring rest.","Feeling guilty when plans need to change."],
+facts:["A routine can be flexible.","Different people need different schedules.","Rest is part of a productive day."]
+},
+
+friendship:{
+icon:"🤝",
+name:"Healthy Relationships",
+short:"Understand friendship, respect and communication.",
+what:"Healthy relationships involve mutual respect, trust, kindness, boundaries and communication.",
+importance:"Supportive relationships can help people feel connected and supported during everyday challenges.",
+benefits:["Encourages belonging.","Supports communication skills.","Builds trust.","Creates opportunities for mutual support."],
+habits:["Listen respectfully.","Communicate honestly and kindly.","Respect personal boundaries.","Ask for help when needed.","Spend time with supportive people."],
+mistakes:["Ignoring personal boundaries.","Pressuring others.","Sharing someone's private information without permission."],
+facts:["Respect is important in every relationship.","People can disagree respectfully.","Healthy boundaries matter."]
+},
+
+breathing:{
+icon:"🌿",
+name:"Relaxation and Breathing",
+short:"Explore simple relaxation and calming techniques.",
+what:"Relaxation techniques are activities that may help people settle their attention and manage everyday stress.",
+importance:"Taking calm breaks can support emotional regulation and help people return to activities with a clearer mind.",
+benefits:["Provides a moment to pause.","Encourages self-awareness.","Can support relaxation.","Helps create a break from busy activities."],
+habits:["Sit comfortably in a quiet place.","Try gentle, unforced breathing.","Listen to calming sounds.","Take a short break from demanding tasks.","Choose a relaxation activity you enjoy."],
+mistakes:["Forcing uncomfortable breathing exercises.","Expecting every technique to work for everyone.","Ignoring serious or ongoing distress."],
+facts:["Relaxation preferences differ.","Gentle breathing should feel comfortable.","Professional support can help with ongoing distress."]
+},
+
+oral:{
+icon:"🦷",
+name:"Oral Health",
+short:"Discover teeth, gums and mouth care.",
+what:"Oral health includes the health of teeth, gums, tongue and other parts of the mouth.",
+importance:"The mouth plays an important role in eating, speaking and overall well-being.",
+benefits:["Helps protect teeth and gums.","Supports comfortable eating.","Helps reduce dental problems.","Supports good oral hygiene."],
+habits:["Brush twice daily with fluoride toothpaste.","Clean between teeth as recommended.","Limit frequent sugary snacks and drinks.","Visit a dentist for regular advice."],
+mistakes:["Brushing too aggressively.","Ignoring ongoing tooth pain.","Skipping dental check-ups."],
+facts:["Fluoride helps protect tooth enamel.","Gum health matters too.","Dental professionals can provide personalised advice."]
+},
+
+environment:{
+icon:"🌳",
+name:"Healthy Environment",
+short:"Learn how surroundings affect everyday well-being.",
+what:"A healthy environment includes clean air, safe water, sanitation, green spaces and safe places to live, learn and play.",
+importance:"The surroundings in which people live can affect physical health, activity, comfort and community well-being.",
+benefits:["Supports cleaner surroundings.","Encourages outdoor activity.","Helps reduce exposure to some environmental hazards.","Supports community health."],
+habits:["Dispose of waste responsibly.","Keep living spaces clean.","Avoid unnecessary pollution.","Save water and electricity.","Spend time in safe green spaces."],
+mistakes:["Littering.","Leaving stagnant water around.","Ignoring basic environmental safety."],
+facts:["Environmental health affects communities.","Clean water and sanitation are important.","Small community actions can help."]
+},
+
+safety:{
+icon:"🛡️",
+name:"Everyday Safety",
+short:"Understand safe habits at home, school and outdoors.",
+what:"Everyday safety means taking reasonable precautions to reduce the chance of accidents and injuries.",
+importance:"Safe habits help protect people in homes, schools, roads, sports and public places.",
+benefits:["Encourages awareness.","Helps prevent avoidable accidents.","Supports safer activities.","Promotes responsibility."],
+habits:["Follow road-safety rules.","Wear appropriate protective equipment during sports.","Tell a trusted adult about unsafe situations.","Use electrical equipment responsibly.","Follow school and public safety guidance."],
+mistakes:["Running in unsafe areas.","Ignoring warning signs.","Using equipment without suitable supervision."],
+facts:["Safety rules vary by activity.","Protective equipment should fit properly.","Asking for help is a sensible safety habit."]
+}
+
+};
+
+function createCards(){
+const grid=document.getElementById("topicGrid");
+grid.innerHTML="";
+
+Object.keys(topics).forEach(key=>{
+const t=topics[key];
+
+const card=document.createElement("div");
+card.className="topic-card";
+card.dataset.search=(t.name+" "+t.short).toLowerCase();
+
+card.innerHTML=`
+<div class="topic-icon">${t.icon}</div>
+<h3>${t.name}</h3>
+<p>${t.short}</p>
+<button type="button">Explore Topic</button>
+`;
+
+card.querySelector("button").addEventListener("click",()=>showTopic(key));
+grid.appendChild(card);
+});
+}
+
+function safe(value){
+return String(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function makeList(items){
+return "<ul>"+items.map(item=>"<li>"+safe(item)+"</li>").join("")+"</ul>";
+}
+
+function showTopic(key){
+const t=topics[key];
+
+if(!t)return;
+
+document.getElementById("emptyDetails").style.display="none";
+document.getElementById("topicResult").style.display="block";
+
+document.getElementById("detailTitle").textContent=t.icon+" "+t.name;
+
+document.getElementById("detailContent").innerHTML=`
+<div class="info-box">
+<h3>1. What is ${safe(t.name)}?</h3>
+<p>${safe(t.what)}</p>
+</div>
+
+<div class="info-box">
+<h3>2. Why is it Important?</h3>
+<p>${safe(t.importance)}</p>
+</div>
+
+<div class="info-box">
+<h3>3. Benefits</h3>
+${makeList(t.benefits)}
+</div>
+
+<div class="info-box">
+<h3>4. Healthy Habits and Tips</h3>
+${makeList(t.habits)}
+</div>
+
+<div class="info-box">
+<h3>5. Common Mistakes</h3>
+${makeList(t.mistakes)}
+</div>
+
+<div class="info-box">
+<h3>6. Interesting Facts</h3>
+${makeList(t.facts)}
+</div>
+
+<div class="info-box warning">
+<h3>Important Reminder</h3>
+<p>These are general educational suggestions. Individual needs can vary. Seek professional guidance for personal health concerns.</p>
+</div>
+`;
+
+document.getElementById("details").scrollIntoView({behavior:"smooth"});
+}
+
+function searchTopics(){
+const query=document.getElementById("topicSearch").value.toLowerCase().trim();
+
+document.querySelectorAll(".topic-card").forEach(card=>{
+card.style.display=card.dataset.search.includes(query)?"block":"none";
+});
+}
+
+function updateChecklist(){
+const checks=[...document.querySelectorAll("#checklist input")];
+const done=checks.filter(item=>item.checked).length;
+const percent=(done/checks.length)*100;
+
+document.getElementById("progressBar").style.width=percent+"%";
+document.getElementById("progressText").textContent=
+done+" of "+checks.length+" habits checked.";
+
+}
+
+document.querySelectorAll("#checklist input").forEach(item=>{
+item.addEventListener("change",updateChecklist);
+});
+
+function resetChecklist(){
+document.querySelectorAll("#checklist input").forEach(item=>{
+item.checked=false;
+});
+updateChecklist();
+}
+
+function findTopic(question){
+const q=question.toLowerCase();
+
+const aliases={
+sleep:["sleep","sleeping","bedtime","insomnia","rest","tired"],
+exercise:["exercise","fitness","sport","sports","walking","running","workout","movement"],
+water:["water","hydration","thirst","drink","fluids"],
+mental:["mental health","stress","anxiety","sad","emotions","worry","mental well-being"],
+hygiene:["hygiene","handwash","hand washing","germs","cleanliness","bathing"],
+food:["food","diet","nutrition","eating","balanced diet","nutrients"],
+posture:["posture","sitting","desk","back position"],
+screen:["screen","phone","mobile","laptop","computer","device"],
+sun:["sun","sunscreen","sunburn","uv"],
+routine:["routine","schedule","daily habits","daily routine"],
+friendship:["friendship","friends","relationships","respect","boundaries"],
+breathing:["breathing","relaxation","calm","relax"],
+oral:["teeth","tooth","dental","oral health","gums","brushing"],
+environment:["environment","pollution","surroundings","clean air","green spaces"],
+safety:["safety","accident","road safety","protective equipment"]
+};
+
+for(const key in aliases){
+if(aliases[key].some(word=>q.includes(word)))return key;
+}
+
+return null;
+}
+
+function askVital(){
+const question=document.getElementById("question").value.trim();
+const box=document.getElementById("chatResult");
+const output=document.getElementById("chatAnswer");
+
+if(!question){
+alert("Please type your question first.");
+return;
+}
+
+const key=findTopic(question);
+
+if(!key){
+output.textContent=
+"I can answer educational questions about sleep, exercise, hydration, mental well-being, hygiene, balanced eating, posture, screen habits, sun protection, daily routines, relationships, relaxation, oral health, environment and safety. Please mention one of these topics in your question.";
+box.style.display="block";
+box.scrollIntoView({behavior:"smooth"});
+return;
+}
+
+const t=topics[key];
+const q=question.toLowerCase();
+
+let response="";
+
+if(/benefit|important|importance|why/.test(q)){
+response="Why "+t.name+" matters:\n\n"+t.importance+
+"\n\nBenefits:\n• "+t.benefits.join("\n• ");
+}
+else if(/tip|habit|improve|how can|how do|what should/.test(q)){
+response="Healthy tips for "+t.name+":\n\n• "+t.habits.join("\n• ");
+}
+else if(/mistake|avoid|wrong/.test(q)){
+response="Common mistakes related to "+t.name+":\n\n• "+t.mistakes.join("\n• ");
+}
+else if(/fact|interesting/.test(q)){
+response="Interesting facts about "+t.name+":\n\n• "+t.facts.join("\n• ");
+}
+else{
+response="About "+t.name+":\n\n"+t.what+
+"\n\nImportance:\n"+t.importance+
+"\n\nBenefits:\n• "+t.benefits.join("\n• ")+
+"\n\nHealthy tips:\n• "+t.habits.join("\n• ");
+}
+
+output.textContent=response+
+"\n\nRemember: This is general educational information, not personal medical advice.";
+
+box.style.display="block";
+box.scrollIntoView({behavior:"smooth"});
+}
+
+createCards();
+updateChecklist();
+
+</script>
+
+</body>
+</html>

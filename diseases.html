@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VITAL AI | Disease Prevention</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+font-family:Arial,sans-serif;
+background:#080b13;color:white;overflow-x:hidden
+}
+body:before{
+content:"";position:fixed;inset:0;z-index:-2;
+background:
+radial-gradient(circle at 15% 15%,#ed233b55,transparent 35%),
+radial-gradient(circle at 85% 25%,#1679ff55,transparent 35%),
+radial-gradient(circle at 50% 90%,#e5e5e533,transparent 40%),
+linear-gradient(135deg,#080b13,#111c32,#080b13);
+animation:glow 9s infinite alternate
+}
+body:after{
+content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+background-image:
+linear-gradient(#ffffff0b 1px,transparent 1px),
+linear-gradient(90deg,#ffffff0b 1px,transparent 1px);
+background-size:55px 55px
+}
+@keyframes glow{from{filter:brightness(.75)}to{filter:brightness(1.3)}}
+
+header{
+padding:22px 7%;display:flex;justify-content:space-between;
+align-items:center;background:#080b13ee;
+border-bottom:1px solid #ffffff30;position:sticky;top:0;
+z-index:10;backdrop-filter:blur(15px)
+}
+.logo{font-size:27px;font-weight:900;letter-spacing:4px}
+.logo span{
+background:linear-gradient(90deg,#ff6879,#64b6ff);
+background-clip:text;color:transparent
+}
+nav{display:flex;gap:25px}
+nav a{color:#ddd;text-decoration:none;font-size:13px}
+nav a:hover{color:#ff7182}
+
+.hero{
+min-height:560px;display:flex;align-items:center;
+justify-content:center;text-align:center;padding:80px 20px
+}
+.hero-content{max-width:850px}
+.tag{letter-spacing:5px;font-size:12px;color:#ff9ca7}
+.hero h1{font-size:clamp(45px,9vw,95px);margin:25px 0;letter-spacing:-3px}
+.hero h1 span{
+background:linear-gradient(90deg,#ff6377,#7ebdff);
+background-clip:text;color:transparent
+}
+.hero p{max-width:650px;margin:auto;color:#c5cad8;line-height:1.8}
+
+.button{
+display:inline-block;border:none;padding:15px 25px;margin-top:25px;
+border-radius:9px;background:linear-gradient(90deg,#e52b47,#267fff);
+color:white;font-weight:bold;cursor:pointer;transition:.3s
+}
+.button:hover{transform:translateY(-4px);box-shadow:0 0 25px #e52b4777}
+
+.container{width:88%;max-width:1150px;margin:auto}
+.section{margin:75px 0}
+.section-title{font-size:32px;margin-bottom:12px}
+.subtitle{color:#b9c3d7;line-height:1.8;margin-bottom:25px}
+.panel{
+background:linear-gradient(145deg,#202c43ee,#101525ee);
+border:1px solid #ffffff30;border-radius:20px;padding:30px;
+box-shadow:0 10px 45px #0007
+}
+.grid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:20px
+}
+.card{
+padding:25px;border-radius:16px;background:#ffffff0d;
+border:1px solid #ffffff30;transition:.3s
+}
+.card:hover{
+transform:translateY(-7px);border-color:#ff7b8a;
+box-shadow:0 0 25px #e52b4733
+}
+.icon{font-size:35px;margin-bottom:17px}
+.card h3{margin-bottom:12px}
+.card p{color:#c2c9d8;font-size:14px;line-height:1.7}
+
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.field{margin-bottom:20px}
+.field label{display:block;margin-bottom:10px;font-size:14px;color:#e5e9f2}
+input,select,textarea{
+width:100%;padding:15px;border-radius:9px;
+border:1px solid #687b9d;background:#0c1220;color:white;font-size:15px
+}
+input:focus,select:focus,textarea:focus{outline:2px solid #ff7384}
+.result{
+background:#ffffff0d;border:1px solid #ffffff30;
+border-radius:13px;padding:23px;min-height:180px;
+color:#d7dfed;line-height:1.8
+}
+.art{
+min-height:220px;display:flex;align-items:center;justify-content:center;
+background:radial-gradient(circle,#3688ff44,transparent 65%)
+}
+.art div{font-size:100px;animation:float 3s infinite ease-in-out}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+.suggestions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.suggestions button{
+padding:11px 14px;background:#192e4d;border:1px solid #6884aa;
+border-radius:9px;color:white;cursor:pointer
+}
+.suggestions button:hover{background:#284e7d}
+.chat{
+height:380px;overflow-y:auto;display:flex;flex-direction:column;
+gap:14px;padding:15px 0
+}
+.message{
+max-width:90%;padding:16px;border-radius:13px;
+line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere
+}
+.user{align-self:flex-end;background:linear-gradient(90deg,#e52b47,#267fff)}
+.ai{align-self:flex-start;background:#202c43;border:1px solid #7187a9;color:#f0f4ff}
+.notice{
+background:#1c2a40;border-left:4px solid #ff7586;
+border-radius:10px;padding:20px;line-height:1.8;
+color:#d0d9e9;font-size:13px
+}
+footer{text-align:center;padding:35px 15px;border-top:1px solid #ffffff30;color:#aaa}
+
+@media(max-width:700px){
+nav{display:none}
+.container{width:92%}
+.profile-grid{grid-template-columns:1fr}
+.panel{padding:20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">VITAL<span> AI</span></div>
+<nav>
+<a href="#home">HOME</a>
+<a href="#topics">DISEASES</a>
+<a href="#profile">PROFILE</a>
+<a href="#assistant">ASK AI</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="tag">VITAL AI / HEALTH AWARENESS</div>
+<h1>DISEASE <span>&</span><br>PREVENTION</h1>
+<p>
+Knowledge is the first step towards prevention.
+Explore common diseases, understand health risks,
+and learn about hygiene, immunity and prevention.
+</p>
+<a href="#topics" class="button">EXPLORE HEALTH SCIENCE →</a>
+</div>
+</section>
+
+<div class="container">
+
+<section class="section" id="topics">
+<h2 class="section-title">Explore Disease Awareness</h2>
+<p class="subtitle">Understand different health conditions and prevention.</p>
+
+<div class="grid">
+<div class="card"><div class="icon">🦠</div><h3>Infectious Diseases</h3><p>Learn how infections spread and how prevention works.</p></div>
+<div class="card"><div class="icon">🫀</div><h3>Non-Infectious Diseases</h3><p>Explore conditions that do not spread from person to person.</p></div>
+<div class="card"><div class="icon">🛡️</div><h3>Immunity</h3><p>Discover how the immune system protects the body.</p></div>
+<div class="card"><div class="icon">💉</div><h3>Vaccination</h3><p>Understand how vaccines help prevent certain infections.</p></div>
+<div class="card"><div class="icon">🧼</div><h3>Hygiene</h3><p>Learn about handwashing, sanitation and safe habits.</p></div>
+<div class="card"><div class="icon">❤️</div><h3>Heart Health</h3><p>Explore the heart and habits that support health.</p></div>
+</div>
+</section>
+
+<section class="section" id="profile">
+<h2 class="section-title">Health Awareness Profile</h2>
+<p class="subtitle">Choose the health topic you want to understand.</p>
+
+<div class="panel profile-grid">
+<div>
+<div class="field">
+<label for="age">Age group</label>
+<select id="age">
+<option value="">Select age group</option>
+<option>Under 13 years</option>
+<option>13–17 years</option>
+<option>18 years and above</option>
+</select>
+</div>
+
+<div class="field">
+<label for="interest">Area of interest</label>
+<select id="interest">
+<option value="">Choose a topic</option>
+<option>Infectious diseases</option>
+<option>Immunity</option>
+<option>Vaccination</option>
+<option>Hygiene</option>
+<option>Heart health</option>
+<option>Disease prevention</option>
+</select>
+</div>
+
+<button class="button" onclick="createProfile()">CREATE PROFILE</button>
+</div>
+
+<div>
+<div class="art"><div>🧬</div></div>
+<div class="result" id="profileResult">
+<h3>Welcome to Health Awareness</h3>
+Your learning profile will appear here.
+</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">Health Knowledge Centre</h2>
+<p class="subtitle">Explore important health concepts.</p>
+<div class="grid">
+<div class="card"><h3>How infections spread</h3><p>Some infections spread through respiratory particles, contaminated food or water, direct contact or other routes.</p></div>
+<div class="card"><h3>Immune response</h3><p>The immune system uses cells, tissues and organs to recognise and respond to harmful microorganisms.</p></div>
+<div class="card"><h3>Vaccines</h3><p>Vaccines train the immune system to recognise particular pathogens and help reduce the risk of serious illness.</p></div>
+<div class="card"><h3>Prevention</h3><p>Hand hygiene, safe food, clean water, vaccination and appropriate medical care help protect health.</p></div>
+</div>
+</section>
+
+<section class="section" id="assistant">
+<h2 class="section-title">VITAL AI Health Assistant</h2>
+<p class="subtitle">Ask educational questions about diseases and prevention.</p>
+
+<div class="panel">
+<div class="field">
+<label for="level">Learning Level</label>
+<select id="level">
+<option value="Easy">Easy</option>
+<option value="Hard">Hard</option>
+<option value="Extreme">Extreme Hard</option>
+</select>
+</div>
+
+<h3>Suggested Questions</h3>
+<div class="suggestions">
+<button onclick="suggest('What is immunity?')">Immunity</button>
+<button onclick="suggest('How do infections spread?')">Infections</button>
+<button onclick="suggest('How do vaccines work?')">Vaccines</button>
+<button onclick="suggest('What is diabetes?')">Diabetes</button>
+<button onclick="suggest('What is blood pressure?')">Blood pressure</button>
+<button onclick="suggest('How can we prevent diseases?')">Prevention</button>
+<button onclick="suggest('What is malaria?')">Malaria</button>
+</div>
+
+<div class="chat" id="chat">
+<div class="message ai">
+Hello! I am VITAL AI Health Awareness Assistant.
+
+Ask me about infections, immunity, vaccines,
+hygiene, diseases and prevention.
+
+I provide educational information, not medical diagnosis.
+</div>
+</div>
+
+<textarea id="question" rows="4" maxlength="1000"
+placeholder="Type your health question here..."></textarea>
+
+<button class="button" style="width:100%" onclick="sendQuestion()">ASK VITAL AI →</button>
+<p id="status" style="color:#bbc8dd;margin-top:12px"></p>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">Important Health Information</h2>
+<div class="notice">
+VITAL AI is an educational project, not a medical service.
+It cannot diagnose illnesses, interpret personal symptoms
+or prescribe medicines. Symptoms can have many causes.
+For personal health concerns, speak with a trusted adult
+and a qualified healthcare professional. Seek urgent help
+for severe or rapidly worsening symptoms.
+</div>
+</section>
+
+</div>
+
+<footer>
+<div class="logo">VITAL<span> AI</span></div>
+<p style="margin-top:12px">YOUR HEALTH. YOUR FUTURE.</p>
+<p style="margin-top:10px">Disease Prevention & Awareness Learning Centre</p>
+</footer>
+
+<script>
+
+function createProfile(){
+const age=document.getElementById("age").value;
+const interest=document.getElementById("interest").value;
+const result=document.getElementById("profileResult");
+
+if(!age||!interest){
+result.textContent="Please select your age group and area of interest.";
+return;
+}
+
+result.innerHTML=`
+<h3>Your Health Learning Profile</h3>
+<p><b>Age group:</b> ${age}</p>
+<p><b>Interest:</b> ${interest}</p>
+<hr style="border-color:#777;margin:13px 0">
+<p>Welcome! Explore the knowledge centre and ask VITAL AI questions.</p>`;
+}
+
+const knowledge=[
+{
+keys:["immunity","immune system"],
+answer:"The immune system is the body's defence network. It includes white blood cells, antibodies, organs and tissues that help recognise and respond to harmful microorganisms."
+},
+{
+keys:["infection","infections","spread"],
+answer:"Infections are caused by microorganisms such as viruses, bacteria, fungi and parasites. They can spread through different routes, including respiratory particles, contaminated food or water and direct contact."
+},
+{
+keys:["vaccine","vaccines","vaccination"],
+answer:"Vaccines help the immune system recognise specific pathogens. They prepare immune responses and can reduce the risk of serious illness. Recommended vaccines vary by age and location."
+},
+{
+keys:["diabetes"],
+answer:"Diabetes is a condition involving problems with blood glucose regulation. It includes different types and requires professional diagnosis and care. Insulin is an important hormone involved in controlling blood glucose."
+},
+{
+keys:["blood pressure","hypertension"],
+answer:"Blood pressure is the force of circulating blood against artery walls. Persistently high blood pressure can affect health. A healthcare professional can measure and interpret it."
+},
+{
+keys:["malaria"],
+answer:"Malaria is an infectious disease caused by Plasmodium parasites and transmitted through infected Anopheles mosquitoes. Prevention includes mosquito-bite protection and appropriate public-health measures."
+},
+{
+keys:["dengue"],
+answer:"Dengue is a viral infection transmitted by infected Aedes mosquitoes. Removing standing water and preventing mosquito bites can help reduce transmission. Severe symptoms require urgent medical assessment."
+},
+{
+keys:["tuberculosis","tb"],
+answer:"Tuberculosis is an infectious disease caused by bacteria. It most commonly affects the lungs and can spread through the air. It is preventable and treatable with appropriate medical care."
+},
+{
+keys:["common cold","cold"],
+answer:"The common cold is usually caused by viruses. It can spread through respiratory particles and contact with contaminated hands or surfaces. Rest, fluids and hygiene can support recovery."
+},
+{
+keys:["flu","influenza"],
+answer:"Influenza is a viral respiratory infection. It can cause fever, cough, body aches and tiredness. Vaccination and hygiene measures help reduce risk."
+},
+{
+keys:["virus","viruses"],
+answer:"Viruses are microscopic infectious agents that need living host cells to reproduce. Different viruses cause different illnesses, and prevention depends on the virus and its route of transmission."
+},
+{
+keys:["bacteria","bacterial"],
+answer:"Bacteria are single-celled microorganisms. Many are harmless or beneficial, while some can cause infections. Antibiotics work against certain bacterial infections, but not viral illnesses."
+},
+{
+keys:["antibiotic","antibiotics"],
+answer:"Antibiotics are medicines used to treat certain bacterial infections. They do not treat viruses such as the common cold. They should only be used as directed by a qualified healthcare professional."
+},
+{
+keys:["handwashing","hand washing","hygiene"],
+answer:"Handwashing with soap and clean running water helps remove germs and reduce the spread of infections. It is especially important before eating and after using the toilet."
+},
+{
+keys:["heart","cardiovascular"],
+answer:"The heart is a muscular organ that pumps blood around the body. The cardiovascular system includes the heart and blood vessels, which transport oxygen and nutrients."
+},
+{
+keys:["anaemia","anemia"],
+answer:"Anaemia occurs when the blood has insufficient healthy red blood cells or haemoglobin to carry oxygen effectively. There are different causes, so assessment and appropriate testing are important."
+},
+{
+keys:["dehydration"],
+answer:"Dehydration occurs when the body loses more fluid than it takes in. It can affect normal body functions. Severe dehydration needs prompt medical attention."
+},
+{
+keys:["obesity"],
+answer:"Obesity is a complex health condition influenced by biological, environmental and social factors. It should be discussed respectfully and assessed by qualified professionals rather than judged from appearance."
+},
+{
+keys:["cancer"],
+answer:"Cancer is a group of diseases in which abnormal cells grow and divide in an uncontrolled way. Different cancers have different causes, risks and treatments. Diagnosis and treatment require specialist medical care."
+},
+{
+keys:["allergy","allergies"],
+answer:"An allergy is an immune response to a substance that is usually harmless to most people. Reactions can range from mild to severe. Breathing difficulty or throat swelling is an emergency."
+},
+{
+keys:["parasite","parasites"],
+answer:"Parasites are organisms that live on or inside another organism and obtain resources from it. Some parasites can cause disease, and prevention depends on the type of parasite."
+},
+{
+keys:["prevention","prevent disease","prevent diseases"],
+answer:"Disease prevention can include vaccination, hand hygiene, safe food and water, mosquito control, clean surroundings and appropriate medical check-ups."
+},
+{
+keys:["fever"],
+answer:"Fever is a rise in body temperature that can occur during infections and other conditions. It is a sign, not a disease by itself. Persistent or concerning fever should be assessed by a healthcare professional."
+},
+{
+keys:["symptom","symptoms"],
+answer:"Symptoms are changes a person experiences, while signs are findings that can be observed or measured. The same symptom can have many different causes, so symptoms alone cannot establish a diagnosis."
+},
+{
+keys:["first aid"],
+answer:"First aid is the immediate assistance given to someone who is injured or suddenly unwell. Serious emergencies require local emergency services and trained medical help."
+},
+{
+keys:["non infectious","non-infectious"],
+answer:"Non-infectious diseases do not spread from person to person. Examples include some heart diseases, diabetes and certain cancers. Their causes can involve genetic, environmental and lifestyle factors."
+},
+{
+keys:["infectious disease","infectious diseases"],
+answer:"Infectious diseases are caused by microorganisms such as bacteria, viruses, fungi and parasites. Their spread and prevention depend on the specific organism."
+},
+{
+keys:["white blood cell","white blood cells"],
+answer:"White blood cells are immune system cells that help defend the body. Different types have different roles in recognising and responding to infections."
+},
+{
+keys:["antibody","antibodies"],
+answer:"Antibodies are proteins made by certain immune cells. They recognise specific targets, such as parts of microorganisms, and help the immune system respond."
+},
+{
+keys:["outbreak","epidemic","pandemic"],
+answer:"An outbreak is an increase in cases of a disease in a particular place or group. An epidemic involves wider spread in a community or region, while a pandemic affects multiple countries or continents."
+}
+];
+
+function suggest(text){
+document.getElementById("question").value=text;
+document.getElementById("question").focus();
+}
+
+function addMessage(text,type){
+const chat=document.getElementById("chat");
+const message=document.createElement("div");
+message.className="message "+type;
+message.textContent=text;
+chat.appendChild(message);
+chat.scrollTop=chat.scrollHeight;
+}
+
+function getAnswer(question,level){
+let bestAnswer="";
+let bestScore=0;
+
+for(const item of knowledge){
+let score=0;
+for(const keyword of item.keys){
+if(question.includes(keyword)){
+score+=keyword.length>5?3:1;
+}
+}
+if(score>bestScore){
+bestScore=score;
+bestAnswer=item.answer;
+}
+}
+
+if(!bestAnswer){
+return "I don't have a prepared educational answer for that exact question yet. Try asking about immunity, infections, vaccines, diabetes, malaria, dengue, hygiene or prevention. I cannot diagnose illnesses. For personal health concerns, speak with a healthcare professional.";
+}
+
+if(level==="Hard"){
+bestAnswer+="\n\nFurther learning: Disease processes can involve interactions between microorganisms, the immune system, genetics and environmental factors.";
+}
+
+if(level==="Extreme"){
+bestAnswer+="\n\nAdvanced learning: The study of disease involves microbiology, immunology, epidemiology and pathophysiology. These fields examine how pathogens interact with hosts and how diseases affect normal biological functions.";
+}
+
+return bestAnswer;
+}
+
+function sendQuestion(){
+const input=document.getElementById("question");
+const button=document.querySelector("#assistant .button");
+const status=document.getElementById("status");
+const question=input.value.trim();
+
+if(!question){
+status.textContent="Please type a question first.";
+return;
+}
+
+const level=document.getElementById("level").value;
+addMessage("You: "+question,"user");
+input.value="";
+button.disabled=true;
+status.textContent="Preparing educational answer...";
+
+setTimeout(function(){
+const answer=getAnswer(question.toLowerCase(),level);
+addMessage("VITAL AI: "+answer,"ai");
+button.disabled=false;
+status.textContent="Answer ready.";
+},700);
+}
+
+document.getElementById("question").addEventListener("keydown",function(event){
+if(event.key==="Enter"&&!event.shiftKey){
+event.preventDefault();
+sendQuestion();
+}
+});
+
+</script>
+</body>
+</html>

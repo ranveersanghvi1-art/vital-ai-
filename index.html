@@ -1,0 +1,1076 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VITAL AI | Your Health. Your Future.</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#070d19;
+    color:white;
+    overflow-x:hidden;
+}
+
+:root{
+    --blue:#36c9ff;
+    --cyan:#77e8ff;
+    --silver:#d7e5f2;
+    --panel:#111d30;
+    --text:#c6d5e6;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+/* NAVIGATION */
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:#080f1d;
+    border-bottom:1px solid #263c59;
+    padding:18px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.nav-logo{
+    color:var(--blue);
+    font-size:25px;
+    font-weight:bold;
+    letter-spacing:3px;
+}
+
+.nav-links{
+    display:flex;
+    gap:24px;
+    flex-wrap:wrap;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#e2edf8;
+    font-size:14px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:var(--blue);
+}
+
+/* HERO */
+
+.hero{
+    min-height:650px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:80px 20px;
+    background:
+    radial-gradient(ellipse at top,#163a61 0%,transparent 55%),
+    linear-gradient(135deg,#07101f,#101d32,#07101f);
+    border-bottom:1px solid #263c59;
+}
+
+.hero-content{
+    max-width:900px;
+}
+
+.hero-label{
+    color:var(--cyan);
+    letter-spacing:5px;
+    font-size:14px;
+    margin-bottom:25px;
+}
+
+.hero h1{
+    font-size:75px;
+    color:white;
+    letter-spacing:8px;
+    text-shadow:0 0 30px #36c9ff77;
+}
+
+.hero h1 span{
+    color:var(--blue);
+}
+
+.hero h2{
+    font-size:27px;
+    color:#d5e9fa;
+    margin-top:20px;
+}
+
+.hero p{
+    max-width:760px;
+    margin:25px auto;
+    color:#c1d2e5;
+    line-height:1.9;
+    font-size:17px;
+}
+
+.hero-button{
+    display:inline-block;
+    background:linear-gradient(90deg,#159bd8,#44d5f5);
+    color:#061525;
+    text-decoration:none;
+    padding:16px 32px;
+    border-radius:30px;
+    font-weight:bold;
+    margin-top:15px;
+    transition:.3s;
+}
+
+.hero-button:hover{
+    transform:translateY(-4px);
+    box-shadow:0 0 25px #36c9ff66;
+}
+
+/* GENERAL SECTIONS */
+
+section{
+    padding:75px 0;
+}
+
+.section-heading{
+    text-align:center;
+    font-size:36px;
+    color:var(--blue);
+    margin-bottom:15px;
+}
+
+.section-description{
+    max-width:780px;
+    text-align:center;
+    margin:0 auto 40px;
+    color:var(--text);
+    line-height:1.9;
+}
+
+.panel{
+    background:linear-gradient(145deg,#111f34,#0d1728);
+    border:1px solid #273e5d;
+    border-radius:18px;
+    padding:30px;
+    margin-bottom:25px;
+}
+
+.panel h3{
+    color:var(--cyan);
+    margin-bottom:15px;
+    font-size:22px;
+}
+
+.panel p{
+    color:var(--text);
+    line-height:1.9;
+}
+
+/* ABOUT */
+
+.about-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:22px;
+}
+
+.about-card{
+    background:#101e31;
+    border:1px solid #294564;
+    border-radius:17px;
+    padding:27px;
+    transition:.3s;
+}
+
+.about-card:hover{
+    transform:translateY(-5px);
+    border-color:var(--blue);
+}
+
+.about-card .icon{
+    font-size:38px;
+    margin-bottom:17px;
+}
+
+.about-card h3{
+    color:var(--cyan);
+    margin-bottom:13px;
+}
+
+.about-card p{
+    color:var(--text);
+    line-height:1.8;
+}
+
+/* WHY VITAL */
+
+.why-section{
+    background:#0b1627;
+}
+
+.why-content{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+    align-items:center;
+}
+
+.why-text p{
+    color:var(--text);
+    line-height:1.9;
+    margin-bottom:17px;
+}
+
+.why-box{
+    background:linear-gradient(145deg,#102d49,#101d31);
+    border:1px solid #315b80;
+    border-radius:20px;
+    padding:30px;
+}
+
+.why-box h3{
+    color:var(--cyan);
+    font-size:24px;
+    margin-bottom:18px;
+}
+
+.why-box ul{
+    padding-left:22px;
+    color:#d7e6f4;
+    line-height:2.2;
+}
+
+/* FEATURES */
+
+.features-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.feature{
+    background:#101e31;
+    border:1px solid #294564;
+    padding:24px;
+    border-radius:15px;
+}
+
+.feature h3{
+    color:var(--cyan);
+    margin-bottom:12px;
+}
+
+.feature p{
+    color:var(--text);
+    line-height:1.8;
+}
+
+/* HEALTH SECTIONS */
+
+.health-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:22px;
+}
+
+.health-card{
+    background:linear-gradient(145deg,#13243a,#0d192a);
+    border:1px solid #2c4b6d;
+    padding:27px;
+    border-radius:17px;
+    transition:.3s;
+}
+
+.health-card:hover{
+    transform:translateY(-6px);
+    border-color:var(--blue);
+    box-shadow:0 0 22px #36c9ff22;
+}
+
+.health-card .icon{
+    font-size:38px;
+    margin-bottom:15px;
+}
+
+.health-card h3{
+    color:var(--cyan);
+    font-size:20px;
+    margin-bottom:12px;
+}
+
+.health-card p{
+    color:var(--text);
+    line-height:1.8;
+    margin-bottom:18px;
+}
+
+.health-card a{
+    display:inline-block;
+    text-decoration:none;
+    color:#061525;
+    background:var(--blue);
+    padding:11px 20px;
+    border-radius:25px;
+    font-weight:bold;
+    font-size:13px;
+}
+
+.health-card a:hover{
+    background:white;
+}
+
+/* CREATOR */
+
+.creator-section{
+    background:linear-gradient(135deg,#0c192b,#112b46,#0a1525);
+}
+
+.creator-grid{
+    display:grid;
+    grid-template-columns:350px 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.creator-image{
+    width:100%;
+    max-width:350px;
+    height:390px;
+    object-fit:cover;
+    border-radius:20px;
+    border:2px solid var(--blue);
+    box-shadow:0 0 30px #36c9ff33;
+}
+
+.creator-content h2{
+    color:var(--blue);
+    font-size:35px;
+    margin-bottom:12px;
+}
+
+.creator-content h3{
+    color:var(--cyan);
+    font-size:22px;
+    margin-bottom:20px;
+}
+
+.creator-content p{
+    color:#d1deed;
+    line-height:1.9;
+    margin-bottom:16px;
+}
+
+.creator-tag{
+    display:inline-block;
+    padding:10px 17px;
+    background:#183653;
+    border:1px solid #3479a7;
+    border-radius:20px;
+    color:var(--cyan);
+    margin:5px 5px 5px 0;
+    font-size:13px;
+}
+
+/* MISSION */
+
+.mission-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.mission-card{
+    background:#101e31;
+    border:1px solid #2b4969;
+    border-radius:17px;
+    padding:30px;
+}
+
+.mission-card h3{
+    color:var(--blue);
+    font-size:23px;
+    margin-bottom:15px;
+}
+
+.mission-card p{
+    color:var(--text);
+    line-height:1.9;
+}
+
+/* QUOTE */
+
+.quote{
+    text-align:center;
+    padding:65px 25px;
+    background:linear-gradient(120deg,#102a44,#112c45,#101b2d);
+    border-radius:20px;
+    border:1px solid #315b80;
+}
+
+.quote h2{
+    color:var(--cyan);
+    font-size:30px;
+    line-height:1.6;
+}
+
+.quote p{
+    color:#b9cde0;
+    margin-top:18px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#050b14;
+    border-top:1px solid #263c59;
+    padding:45px 20px;
+    text-align:center;
+}
+
+footer h2{
+    color:var(--blue);
+    letter-spacing:4px;
+    font-size:28px;
+}
+
+footer p{
+    color:#aebed0;
+    margin-top:13px;
+    line-height:1.8;
+}
+
+.footer-links{
+    display:flex;
+    justify-content:center;
+    gap:22px;
+    flex-wrap:wrap;
+    margin:22px 0;
+}
+
+.footer-links a{
+    text-decoration:none;
+    color:var(--cyan);
+    font-size:14px;
+}
+
+.disclaimer{
+    max-width:850px;
+    margin:20px auto;
+    font-size:12px;
+    color:#879bb2;
+    line-height:1.8;
+}
+
+@media(max-width:750px){
+
+    .hero h1{
+        font-size:45px;
+        letter-spacing:4px;
+    }
+
+    .hero h2{
+        font-size:21px;
+    }
+
+    .hero p{
+        font-size:15px;
+    }
+
+    .why-content,
+    .creator-grid,
+    .mission-grid{
+        grid-template-columns:1fr;
+    }
+
+    .creator-image{
+        display:block;
+        margin:auto;
+        height:350px;
+    }
+
+    .section-heading{
+        font-size:28px;
+    }
+
+    .nav-links{
+        gap:14px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <div class="nav-logo">VITAL AI</div>
+
+    <div class="nav-links">
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#why">WHY VITAL AI</a>
+        <a href="#explore">EXPLORE</a>
+        <a href="#creator">CREATOR</a>
+    </div>
+
+</nav>
+
+<!-- HERO INTRODUCTION -->
+
+<header class="hero" id="home">
+
+    <div class="hero-content">
+
+        <p class="hero-label">WELCOME TO THE FUTURE OF HEALTH AWARENESS</p>
+
+        <h1>VITAL <span>AI</span></h1>
+
+        <h2>Your Health. Your Future.</h2>
+
+        <p>
+            Welcome to VITAL AI, an educational health awareness
+            platform designed to make health information easier
+            to understand and explore.
+
+            Discover knowledge about growth, skincare, nutrition,
+            diseases and healthy living — all in one place.
+        </p>
+
+        <a href="#explore" class="hero-button">
+            EXPLORE VITAL AI →
+        </a>
+
+    </div>
+
+</header>
+
+<main>
+
+<!-- ABOUT VITAL AI -->
+
+<section id="about">
+
+<div class="container">
+
+    <h2 class="section-heading">What Is VITAL AI?</h2>
+
+    <p class="section-description">
+        A digital platform created to bring important health
+        information together in a simple, organised and
+        accessible way.
+    </p>
+
+    <div class="panel">
+
+        <h3>Introducing VITAL AI</h3>
+
+        <p>
+            VITAL AI is an educational health awareness website
+            that helps people explore different areas of health
+            and wellness.
+
+            In today's world, people often come across large
+            amounts of health information online. However,
+            finding information that is understandable,
+            organised and relevant to a particular topic
+            can sometimes be difficult.
+
+            VITAL AI aims to make this learning experience
+            simpler by bringing together educational content
+            about the human body, nutrition, skincare,
+            disease awareness and everyday healthy habits.
+
+            Our goal is to encourage curiosity, awareness
+            and informed conversations about health.
+        </p>
+
+    </div>
+
+    <div class="about-grid">
+
+        <div class="about-card">
+            <div class="icon">🌐</div>
+            <h3>One Learning Platform</h3>
+            <p>
+                Explore different health subjects through
+                one organised educational website.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <div class="icon">📚</div>
+            <h3>Simple Health Knowledge</h3>
+            <p>
+                Understand health concepts through
+                clear explanations and organised topics.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <div class="icon">🤖</div>
+            <h3>Interactive Learning</h3>
+            <p>
+                Explore selected topics and use the
+                built-in educational question system.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- WHY DO WE NEED VITAL AI -->
+
+<section class="why-section" id="why">
+
+<div class="container">
+
+    <h2 class="section-heading">Why Do We Need VITAL AI?</h2>
+
+    <p class="section-description">
+        Health awareness is an important part of everyday life.
+        Understanding our bodies helps us make more informed decisions.
+    </p>
+
+    <div class="why-content">
+
+        <div class="why-text">
+
+            <p>
+                Health is not limited to hospitals and medicines.
+                It also includes understanding our bodies,
+                eating nourishing food, maintaining hygiene,
+                getting enough rest and recognising when
+                professional help may be needed.
+            </p>
+
+            <p>
+                Many people have questions about everyday health
+                topics but may not know where to begin.
+                Information can also be difficult to understand
+                when it is presented using complicated language.
+            </p>
+
+            <p>
+                VITAL AI was created to provide a central place
+                where visitors can explore educational health
+                topics in a simple and structured format.
+            </p>
+
+        </div>
+
+        <div class="why-box">
+
+            <h3>What We Want to Improve</h3>
+
+            <ul>
+                <li>Make health education easier to explore.</li>
+                <li>Encourage awareness about diseases.</li>
+                <li>Explain the importance of balanced nutrition.</li>
+                <li>Promote positive everyday habits.</li>
+                <li>Make learning interactive and interesting.</li>
+                <li>Encourage responsible health decisions.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- HOW IT HELPS -->
+
+<section>
+
+<div class="container">
+
+    <h2 class="section-heading">How Can VITAL AI Help?</h2>
+
+    <p class="section-description">
+        VITAL AI brings together educational information
+        across several important areas of health.
+    </p>
+
+    <div class="features-grid">
+
+        <div class="feature">
+            <h3>01. Health Awareness</h3>
+            <p>
+                Learn about different health conditions,
+                their general causes, common signs and
+                prevention awareness.
+            </p>
+        </div>
+
+        <div class="feature">
+            <h3>02. Better Understanding</h3>
+            <p>
+                Explore explanations about the human body,
+                nutrition, development and everyday wellness.
+            </p>
+        </div>
+
+        <div class="feature">
+            <h3>03. Healthy Habits</h3>
+            <p>
+                Discover the importance of sleep,
+                hydration, physical activity and hygiene.
+            </p>
+        </div>
+
+        <div class="feature">
+            <h3>04. Interactive Learning</h3>
+            <p>
+                Use the available topic selectors and
+                educational question systems to explore information.
+            </p>
+        </div>
+
+        <div class="feature">
+            <h3>05. Easy Navigation</h3>
+            <p>
+                Visit different health categories through
+                dedicated sections and organised pages.
+            </p>
+        </div>
+
+        <div class="feature">
+            <h3>06. Awareness for Everyone</h3>
+            <p>
+                Encourage students, families and other visitors
+                to become more aware of health and wellness.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- EXPLORE ALL FIVE SECTIONS -->
+
+<section id="explore">
+
+<div class="container">
+
+    <h2 class="section-heading">Explore Our Health Categories</h2>
+
+    <p class="section-description">
+        Discover five major areas of health and wellness.
+        Select any category to begin exploring.
+    </p>
+
+    <div class="health-grid">
+
+        <div class="health-card">
+
+            <div class="icon">📈</div>
+
+            <h3>Growth & Development</h3>
+
+            <p>
+                Explore human growth, body development,
+                puberty, physical changes and the importance
+                of healthy development.
+            </p>
+
+            <a href="growth.html">EXPLORE →</a>
+
+        </div>
+
+        <div class="health-card">
+
+            <div class="icon">✨</div>
+
+            <h3>Skin Problems & Skincare</h3>
+
+            <p>
+                Learn about skin health, acne, skin layers,
+                skincare basics, sun protection and
+                common skin conditions.
+            </p>
+
+            <a href="skin.html">EXPLORE →</a>
+
+        </div>
+
+        <div class="health-card">
+
+            <div class="icon">🥗</div>
+
+            <h3>Nutrition & Healthy Eating</h3>
+
+            <p>
+                Understand proteins, carbohydrates,
+                vitamins, minerals, hydration and
+                the importance of balanced nutrition.
+            </p>
+
+            <a href="nutrition.html">EXPLORE →</a>
+
+        </div>
+
+        <div class="health-card">
+
+            <div class="icon">🩺</div>
+
+            <h3>Disease Prevention & Awareness</h3>
+
+            <p>
+                Discover educational information about
+                diseases, infections, symptoms,
+                causes and prevention.
+            </p>
+
+            <a href="diseases.html">EXPLORE →</a>
+
+        </div>
+
+        <div class="health-card">
+
+            <div class="icon">🌿</div>
+
+            <h3>Healthy Lifestyle</h3>
+
+            <p>
+                Explore sleep, exercise, mental well-being,
+                hygiene, daily routines and positive habits.
+            </p>
+
+            <a href="lifestyle.html">EXPLORE →</a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- CREATOR INTRODUCTION -->
+
+<section class="creator-section" id="creator">
+
+<div class="container">
+
+    <h2 class="section-heading">Meet the Creator</h2>
+
+    <p class="section-description">
+        The idea, curiosity and vision behind VITAL AI.
+    </p>
+
+    <div class="creator-grid">
+
+        <div>
+
+            <img
+                src="creator photo .jpg.webp"
+                alt="Photograph of VITAL AI creator"
+                class="creator-image"
+            >
+
+        </div>
+
+        <div class="creator-content">
+
+            <h2>Ranveer Jain</h2>
+
+            <h3>Founder & Creator of VITAL AI</h3>
+
+            <p>
+                Hello! I am Ranveer Jain, the creator of VITAL AI.
+                I am a student who is interested in technology,
+                innovation, learning and creating meaningful projects.
+            </p>
+
+            <p>
+                I developed the idea of VITAL AI with a simple
+                thought: health information should be easier
+                for people to explore and understand.
+
+                I wanted to create a platform that brings
+                different health topics together and makes
+                learning about health more interesting.
+            </p>
+
+            <p>
+                Through this project, I aim to combine my
+                interest in technology and creativity with
+                an important subject that affects everyone's life.
+
+                VITAL AI is a learning project built around
+                curiosity, awareness and the idea of using
+                technology for a meaningful purpose.
+            </p>
+
+            <p>
+                My vision is to keep learning, improving
+                and developing VITAL AI into a more useful
+                educational platform.
+            </p>
+
+            <div>
+                <span class="creator-tag">Technology</span>
+                <span class="creator-tag">Innovation</span>
+                <span class="creator-tag">Health Awareness</span>
+                <span class="creator-tag">Learning</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- MISSION AND VISION -->
+
+<section>
+
+<div class="container">
+
+    <h2 class="section-heading">Our Mission & Vision</h2>
+
+    <p class="section-description">
+        The principles that guide the VITAL AI project.
+    </p>
+
+    <div class="mission-grid">
+
+        <div class="mission-card">
+
+            <h3>Our Mission</h3>
+
+            <p>
+                Our mission is to make health education
+                more accessible, understandable and engaging
+                through an organised digital platform.
+
+                We want to encourage people to explore
+                health information, understand basic
+                wellness concepts and become more aware
+                of their everyday health.
+            </p>
+
+        </div>
+
+        <div class="mission-card">
+
+            <h3>Our Vision</h3>
+
+            <p>
+                Our vision is to develop VITAL AI into
+                a comprehensive educational platform that
+                encourages curiosity, responsible learning
+                and health awareness.
+
+                We believe that technology can be used
+                creatively to make important information
+                easier to explore.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- FINAL MESSAGE -->
+
+<section>
+
+<div class="container">
+
+    <div class="quote">
+
+        <h2>
+            "A healthier future begins with
+            knowledge, awareness and small steps."
+        </h2>
+
+        <p>
+            VITAL AI — Your Health. Your Future.
+        </p>
+
+        <a href="#explore" class="hero-button">
+            START EXPLORING
+        </a>
+
+    </div>
+
+</div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>VITAL AI</h2>
+
+    <p>Your Health. Your Future.</p>
+
+    <div class="footer-links">
+
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#why">Why VITAL AI</a>
+        <a href="#explore">Explore</a>
+        <a href="#creator">Creator</a>
+
+    </div>
+
+    <div class="disclaimer">
+
+        VITAL AI is an educational health awareness project.
+        The information provided is for general learning only
+        and is not intended to diagnose diseases, prescribe
+        medicines or replace qualified medical advice.
+        Always consult a qualified healthcare professional
+        for personal health concerns.
+
+    </div>
+
+    <p>© 2026 VITAL AI. Educational Project.</p>
+
+</footer>
+
+</body>
+</html>

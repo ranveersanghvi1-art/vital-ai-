@@ -1,0 +1,1049 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VITAL AI | Skin Care Intelligence</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #090516;
+    color: white;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(circle at 15% 15%, #9d4edd66, transparent 35%),
+        radial-gradient(circle at 85% 25%, #00b4d866, transparent 35%),
+        radial-gradient(circle at 50% 90%, #ff4da666, transparent 40%),
+        linear-gradient(135deg, #090516, #17102c, #080b20);
+    animation: backgroundMove 10s ease-in-out infinite alternate;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        linear-gradient(#ffffff0b 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff0b 1px, transparent 1px);
+    background-size: 55px 55px;
+}
+
+@keyframes backgroundMove {
+    0% { filter: hue-rotate(0deg) brightness(.8); }
+    100% { filter: hue-rotate(35deg) brightness(1.2); }
+}
+
+header {
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #090516dd;
+    border-bottom: 1px solid #ffffff30;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 4px;
+}
+
+.logo span {
+    background: linear-gradient(90deg, #d58bff, #48dcff);
+    background-clip: text;
+    color: transparent;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: #d58bff;
+}
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.tag {
+    letter-spacing: 5px;
+    font-size: 12px;
+    color: #d9b6ff;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 9vw, 95px);
+    margin: 25px 0;
+    letter-spacing: -3px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #e0aaff, #55dfff, #ff8bd1);
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.8;
+    color: #c8c3da;
+}
+
+.button {
+    display: inline-block;
+    border: none;
+    padding: 15px 25px;
+    margin-top: 25px;
+    border-radius: 9px;
+    background: linear-gradient(90deg, #a855f7, #06b6d4);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px #a855f777;
+}
+
+.container {
+    width: 88%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.section {
+    margin: 75px 0;
+}
+
+.section-title {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #bbb5d1;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.panel {
+    background: linear-gradient(145deg, #211638dd, #101329ee);
+    border: 1px solid #ffffff30;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 45px #0007;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    padding: 25px;
+    border-radius: 16px;
+    background: #ffffff0d;
+    border: 1px solid #ffffff30;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #d58bff;
+    box-shadow: 0 0 25px #a855f733;
+}
+
+.icon {
+    font-size: 35px;
+    margin-bottom: 17px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #c2bdd2;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.field {
+    margin-bottom: 20px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #e5dcf5;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 15px;
+    border-radius: 9px;
+    border: 1px solid #76638f;
+    background: #100c20;
+    color: white;
+    font-size: 15px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid #c084fc;
+}
+
+.result {
+    background: #ffffff0d;
+    border: 1px solid #ffffff30;
+    border-radius: 13px;
+    padding: 23px;
+    min-height: 180px;
+    color: #ddd5ed;
+    line-height: 1.8;
+}
+
+.skin-art {
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, #c084fc55, transparent 65%);
+}
+
+.skin-art div {
+    font-size: 100px;
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.suggestions button {
+    padding: 11px 14px;
+    background: #302147;
+    border: 1px solid #8064a6;
+    border-radius: 9px;
+    color: white;
+    cursor: pointer;
+}
+
+.suggestions button:hover {
+    background: #633b91;
+}
+
+.chat {
+    height: 380px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 15px 0;
+}
+
+.message {
+    max-width: 90%;
+    padding: 16px;
+    border-radius: 13px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.user {
+    align-self: flex-end;
+    background: linear-gradient(90deg, #b45cff, #5c8dff);
+    color: white;
+}
+
+.ai {
+    align-self: flex-start;
+    background: #29203d;
+    border: 1px solid #785c9d;
+    color: #f0e9ff;
+}
+
+.notice {
+    background: #251a38;
+    border-left: 4px solid #c084fc;
+    border-radius: 10px;
+    padding: 20px;
+    line-height: 1.8;
+    color: #d0c5e4;
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    border-top: 1px solid #ffffff30;
+    color: #aaa;
+}
+
+@media(max-width:700px) {
+    nav {
+        display: none;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        VITAL<span> AI</span>
+    </div>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#topics">SKIN TOPICS</a>
+        <a href="#profile">PROFILE</a>
+        <a href="#assistant">ASK AI</a>
+    </nav>
+
+</header>
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="tag">
+            VITAL AI / SKIN INTELLIGENCE
+        </div>
+
+        <h1>
+            SKIN <span>CARE</span><br>
+            & SCIENCE
+        </h1>
+
+        <p>
+            Understand your skin. Explore common skin concerns,
+            skincare science, skin protection and healthy habits
+            with your VITAL AI educational assistant.
+        </p>
+
+        <a href="#assistant" class="button">
+            EXPLORE SKIN AI →
+        </a>
+
+    </div>
+
+</section>
+
+<div class="container">
+
+<section class="section" id="topics">
+
+    <h2 class="section-title">
+        Explore Skin Science
+    </h2>
+
+    <p class="subtitle">
+        Learn about common skin concerns and how skin works.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">✨</div>
+            <h3>Acne & Pimples</h3>
+            <p>Learn about blocked pores, oil production and acne.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💧</div>
+            <h3>Dry Skin</h3>
+            <p>Understand skin moisture and the skin barrier.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌿</div>
+            <h3>Oily Skin</h3>
+            <p>Explore natural skin oils and their functions.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">☀️</div>
+            <h3>Sun Protection</h3>
+            <p>Learn about UV radiation and sun protection.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔬</div>
+            <h3>Skin Science</h3>
+            <p>Discover the layers and functions of human skin.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🫧</div>
+            <h3>Skin Hygiene</h3>
+            <p>Understand gentle cleansing and everyday care.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section" id="profile">
+
+    <h2 class="section-title">
+        Your Skin Profile
+    </h2>
+
+    <p class="subtitle">
+        Create a simple educational profile to explore skincare.
+    </p>
+
+    <div class="panel profile-grid">
+
+        <div>
+
+            <div class="field">
+                <label for="age">Age</label>
+                <input type="number" id="age"
+                    min="1" max="120"
+                    placeholder="Enter your age">
+            </div>
+
+            <div class="field">
+                <label for="skinType">How would you describe your skin?</label>
+
+                <select id="skinType">
+                    <option value="">Select an option</option>
+                    <option>Oily</option>
+                    <option>Dry</option>
+                    <option>Combination</option>
+                    <option>Normal</option>
+                    <option>Sensitive</option>
+                    <option>Not sure</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="concern">Main skin concern</label>
+
+                <select id="concern">
+                    <option value="">Select a concern</option>
+                    <option>Acne or pimples</option>
+                    <option>Dryness</option>
+                    <option>Oiliness</option>
+                    <option>Itching</option>
+                    <option>Redness</option>
+                    <option>Dark spots</option>
+                    <option>Rash</option>
+                    <option>General skin education</option>
+                </select>
+            </div>
+
+            <button class="button" onclick="createProfile()">
+                CREATE SKIN PROFILE
+            </button>
+
+        </div>
+
+        <div>
+
+            <div class="skin-art">
+                <div>🧑🏻‍🔬</div>
+            </div>
+
+            <div class="result" id="profileResult">
+                <h3>Welcome to Skin Intelligence</h3>
+                Your educational profile will appear here.
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="notice" style="margin-top:20px;">
+        Your profile is processed in this page only.
+        It does not diagnose your skin condition.
+        Avoid entering identifying personal information.
+    </div>
+
+</section>
+
+<section class="section">
+
+    <h2 class="section-title">
+        Skin Knowledge Centre
+    </h2>
+
+    <p class="subtitle">
+        Understand the science behind common skin concerns.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Why do pimples occur?</h3>
+            <p>
+                Acne can develop when hair follicles become
+                blocked by oil and dead skin cells.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>What is the skin barrier?</h3>
+            <p>
+                The outer skin barrier helps retain moisture
+                and protect the body from external irritants.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Why is sunscreen important?</h3>
+            <p>
+                Sunscreen helps protect skin from harmful
+                ultraviolet radiation.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>What causes dry skin?</h3>
+            <p>
+                Dry skin can occur when the skin loses moisture
+                or its protective barrier is disrupted.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section" id="assistant">
+
+    <h2 class="section-title">
+        Ask VITAL AI
+    </h2>
+
+    <p class="subtitle">
+        Describe your skin concern or ask a question.
+        The assistant will look for relevant educational information.
+    </p>
+
+    <div class="panel">
+
+        <div class="field">
+
+            <label for="level">
+                Learning Level
+            </label>
+
+            <select id="level">
+                <option value="Easy">Easy</option>
+                <option value="Hard">Hard</option>
+                <option value="Extreme">Extreme Hard</option>
+            </select>
+
+        </div>
+
+        <h3>Try asking:</h3>
+
+        <div class="suggestions">
+
+            <button onclick="suggest('Why do I get pimples?')">
+                Why pimples?
+            </button>
+
+            <button onclick="suggest('Why is my skin oily?')">
+                Oily skin
+            </button>
+
+            <button onclick="suggest('Why does skin become dry?')">
+                Dry skin
+            </button>
+
+            <button onclick="suggest('What causes acne?')">
+                Acne
+            </button>
+
+            <button onclick="suggest('How does sunscreen work?')">
+                Sunscreen
+            </button>
+
+            <button onclick="suggest('What causes itching?')">
+                Itching
+            </button>
+
+        </div>
+
+        <div class="chat" id="chat">
+
+            <div class="message ai">
+                Hello! I am VITAL AI Skin Assistant.
+
+                You can describe a skin concern or ask
+                an educational question.
+
+                I can explain common skin topics,
+                but I cannot diagnose a condition.
+            </div>
+
+        </div>
+
+        <textarea
+            id="question"
+            rows="4"
+            maxlength="1000"
+            placeholder="Example: Why do I get pimples even when I wash my face?"
+        ></textarea>
+
+        <button class="button" style="width:100%;"
+            onclick="sendQuestion()">
+            ASK VITAL AI →
+        </button>
+
+        <p id="status" style="color:#bbb;margin-top:12px;"></p>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <h2 class="section-title">
+        Important Health Information
+    </h2>
+
+    <div class="notice">
+        VITAL AI is an educational project and is not a medical
+        service. It cannot identify a skin disease from a written
+        description, diagnose a rash or prescribe medicines.
+
+        Skin concerns can have different causes. If a problem is
+        persistent, painful, spreading or worrying, speak with a
+        trusted adult and a qualified dermatologist.
+
+        Seek urgent medical help for a severe allergic reaction,
+        difficulty breathing or rapidly worsening symptoms.
+    </div>
+
+</section>
+
+</div>
+
+<footer>
+
+    <div class="logo">
+        VITAL<span> AI</span>
+    </div>
+
+    <p style="margin-top:12px;">
+        YOUR HEALTH. YOUR FUTURE.
+    </p>
+
+    <p style="margin-top:10px;">
+        Skin Care & Skin Science Learning Centre
+    </p>
+
+</footer>
+
+<script>
+
+// SKIN PROFILE
+
+function createProfile() {
+
+    const age = Number(document.getElementById("age").value);
+    const skinType = document.getElementById("skinType").value;
+    const concern = document.getElementById("concern").value;
+
+    const result = document.getElementById("profileResult");
+
+    if (!age || age < 1 || age > 120) {
+        result.textContent = "Please enter a valid age.";
+        return;
+    }
+
+    if (!skinType || !concern) {
+        result.textContent = "Please select your skin type and main concern.";
+        return;
+    }
+
+    const output = `
+        <h3>Your Skin Learning Profile</h3>
+        <p><b>Age:</b> ${age}</p>
+        <p><b>Skin description:</b> ${skinType}</p>
+        <p><b>Main concern:</b> ${concern}</p>
+        <hr style="border-color:#777;margin:13px 0;">
+        <p>Explore the educational information below
+        to understand your skin concern.</p>
+        <p>This profile does not confirm a skin type
+        or diagnose a skin condition.</p>
+    `;
+
+    result.innerHTML = output;
+}
+
+
+// EDUCATIONAL KNOWLEDGE BANK
+
+const knowledge = [
+
+{
+    keys: ["pimple", "pimples", "acne", "breakout"],
+    answer:
+    "Acne occurs when hair follicles become blocked by oil and dead skin cells. Hormonal changes during puberty can increase oil production. Gentle cleansing and avoiding picking or squeezing pimples may help. Persistent or painful acne should be discussed with a dermatologist."
+},
+
+{
+    keys: ["oily", "oil", "sebum"],
+    answer:
+    "Sebum is a natural oil produced by sebaceous glands. It helps protect and lubricate skin. Excess oil can contribute to blocked pores and acne. Skin oil production can be influenced by hormones, genetics and other factors."
+},
+
+{
+    keys: ["dry skin", "dryness", "flaky", "flaking"],
+    answer:
+    "Dry skin can occur when the skin loses moisture or its protective barrier is disrupted. Weather, frequent hot showers and some skincare products can contribute. Gentle cleansing and a suitable moisturiser may support the skin barrier."
+},
+
+{
+    keys: ["itch", "itching", "itchy"],
+    answer:
+    "Itching can have many causes, including dryness, irritation, insect bites and certain skin conditions. Avoid scratching and avoid products that seem to irritate your skin. Persistent, severe or widespread itching needs medical assessment."
+},
+
+{
+    keys: ["redness", "red skin", "irritation"],
+    answer:
+    "Skin redness can occur because of irritation, sensitivity, inflammation, sun exposure or other causes. Stop using a product that seems to cause irritation. Persistent or painful redness should be assessed by a healthcare professional."
+},
+
+{
+    keys: ["dark spot", "dark spots", "pigmentation", "hyperpigmentation"],
+    answer:
+    "Dark spots can develop when skin produces extra pigment. Sun exposure, inflammation and acne marks can contribute. Sun protection is important. New, changing or unusual marks should be examined by a dermatologist."
+},
+
+{
+    keys: ["sunscreen", "sun protection", "uv", "sunlight"],
+    answer:
+    "Ultraviolet radiation from the sun can damage skin. Broad-spectrum SPF 30 or higher sunscreen, shade, protective clothing and avoiding excessive sun exposure can help protect skin. Follow the sunscreen label and reapply as directed."
+},
+
+{
+    keys: ["skin barrier", "barrier"],
+    answer:
+    "The skin barrier is the outer protective layer of the skin. It helps reduce water loss and protects against irritants and microorganisms. Gentle cleansing and appropriate moisturising help support it."
+},
+
+{
+    keys: ["sensitive skin", "sensitivity"],
+    answer:
+    "Sensitive skin may react with redness, stinging, burning or itching to certain products or environmental factors. Fragrance-free, gentle products may be better tolerated. Repeated reactions should be discussed with a dermatologist."
+},
+
+{
+    keys: ["combination skin"],
+    answer:
+    "Combination skin describes areas that behave differently. Some areas may be oily while others are dry. Gentle cleansing and choosing suitable products for different areas can help support skin comfort."
+},
+
+{
+    keys: ["blackhead", "blackheads", "whitehead", "whiteheads"],
+    answer:
+    "Blackheads and whiteheads are types of comedones. They form when hair follicles become blocked. Blackheads are open at the surface, while whiteheads are closed. Avoid squeezing them because this can irritate the skin."
+},
+
+{
+    keys: ["eczema", "dermatitis"],
+    answer:
+    "Eczema is a group of conditions that can cause dry, itchy and inflamed skin. It can have several contributing factors. A dermatologist can help identify the type and discuss suitable care."
+},
+
+{
+    keys: ["rash", "rashes"],
+    answer:
+    "Rashes can have many causes, including irritation, allergies, infections and inflammatory skin conditions. A written description alone cannot identify the cause. A spreading, painful or persistent rash should be assessed by a clinician."
+},
+
+{
+    keys: ["sunburn", "burn from sun"],
+    answer:
+    "Sunburn is skin damage caused by too much ultraviolet exposure. Cooling the skin gently, drinking fluids and avoiding further sun exposure can support comfort. Severe blistering or feeling unwell needs medical advice."
+},
+
+{
+    keys: ["pore", "pores"],
+    answer:
+    "Pores are small openings in the skin that allow oil and sweat to reach the surface. Their appearance varies naturally. They cannot be permanently removed, and harsh scrubbing can irritate skin."
+},
+
+{
+    keys: ["face wash", "cleanser", "washing face"],
+    answer:
+    "A gentle cleanser can remove sweat, excess oil, sunscreen and dirt. Washing too often or scrubbing aggressively may irritate the skin. A gentle routine is generally preferable."
+},
+
+{
+    keys: ["moisturiser", "moisturizer", "moisturising"],
+    answer:
+    "Moisturisers help reduce water loss and support the skin barrier. Different formulas suit different preferences and skin conditions. Choose a gentle product that your skin tolerates."
+},
+
+{
+    keys: ["vitamin", "vitamins", "nutrition", "food"],
+    answer:
+    "Skin is supported by overall nutrition. A varied diet provides proteins, essential fats, vitamins and minerals. No single food or supplement can guarantee clear or perfect skin."
+},
+
+{
+    keys: ["scar", "scars", "acne mark", "acne marks"],
+    answer:
+    "Marks after acne can be caused by changes in pigmentation or the skin's structure. Their appearance and duration vary. Picking spots can increase the chance of marks. A dermatologist can explain suitable options."
+},
+
+{
+    keys: ["fungal", "fungus"],
+    answer:
+    "Fungal skin infections are caused by fungi and can look different depending on the area affected. Other conditions can look similar, so a clinician should assess suspected infections rather than relying on a chatbot."
+},
+
+{
+    keys: ["bacteria", "bacterial infection"],
+    answer:
+    "Some skin infections are caused by bacteria. They may cause redness, warmth, swelling or discomfort, but these signs are not specific. A healthcare professional should assess suspected infections."
+},
+
+{
+    keys: ["skin layer", "layers of skin", "epidermis", "dermis"],
+    answer:
+    "The skin has three main layers: epidermis, dermis and hypodermis. The epidermis is the outer layer, the dermis contains structures such as blood vessels and glands, and the hypodermis contains fat and connective tissue."
+},
+
+{
+    keys: ["sweat", "sweating"],
+    answer:
+    "Sweating helps regulate body temperature. Sweat glands release fluid onto the skin, where evaporation helps cool the body."
+},
+
+{
+    keys: ["allergy", "allergic reaction"],
+    answer:
+    "A skin allergy can cause symptoms such as itching, redness or swelling. Different substances can trigger reactions. If you have swelling of the lips or tongue, breathing difficulty or a severe reaction, seek emergency medical help."
+},
+
+{
+    keys: ["ageing", "aging", "wrinkle", "wrinkles"],
+    answer:
+    "Skin changes naturally with age. Genetics, sun exposure and other environmental factors influence these changes. Sun protection and gentle skincare support general skin health."
+},
+
+{
+    keys: ["hair", "scalp", "dandruff"],
+    answer:
+    "The scalp is skin that contains hair follicles and oil glands. Dandruff can involve flaking and irritation. Persistent, severe or painful scalp problems should be discussed with a dermatologist."
+},
+
+{
+    keys: ["skin colour", "skin color", "melanin"],
+    answer:
+    "Melanin is a pigment that contributes to natural skin colour and helps absorb some ultraviolet radiation. Skin colour varies naturally between individuals."
+},
+
+{
+    keys: ["why skin", "function of skin", "what does skin do"],
+    answer:
+    "Skin is the body's largest organ. It helps protect against the environment, regulate temperature, detect touch and reduce water loss."
+},
+
+{
+    keys: ["glow", "clear skin", "healthy skin"],
+    answer:
+    "Healthy skin does not have to look perfect. Skin texture, pores, marks and natural oil vary from person to person. Gentle care, sun protection and general health habits support skin health."
+}
+
+];
+
+
+// CHAT FUNCTIONS
+
+function suggest(text) {
+    const input = document.getElementById("question");
+    input.value = text;
+    input.focus();
+}
+
+function addMessage(text, type) {
+    const chat = document.getElementById("chat");
+    const message = document.createElement("div");
+
+    message.className = "message " + type;
+    message.textContent = text;
+
+    chat.appendChild(message);
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function getAnswer(question, level) {
+
+    let bestAnswer = "";
+    let bestScore = 0;
+
+    for (const item of knowledge) {
+
+        let score = 0;
+
+        for (const keyword of item.keys) {
+
+            if (question.includes(keyword)) {
+                score += keyword.length > 5 ? 3 : 1;
+            }
+
+        }
+
+        if (score > bestScore) {
+            bestScore = score;
+            bestAnswer = item.answer;
+        }
+
+    }
+
+    if (!bestAnswer) {
+        return "I don't have a prepared educational answer for that exact question yet. Try asking about acne, pimples, dry skin, oily skin, itching, rashes, pigmentation, sunscreen or skin science. I cannot diagnose a skin condition. For personal concerns, speak with a dermatologist.";
+    }
+
+    if (level === "Hard") {
+        bestAnswer += "\n\nFurther learning: Skin is an active organ containing cells, glands, nerves, blood vessels and immune cells. These structures work together to maintain the skin barrier and protect the body.";
+    }
+
+    if (level === "Extreme") {
+        bestAnswer += "\n\nAdvanced learning: Skin physiology involves the epidermal barrier, keratinocytes, sebaceous glands, immune responses, melanocytes and interactions between the skin and its environment. These systems influence skin function in complex ways.";
+    }
+
+    return bestAnswer;
+}
+
+function sendQuestion() {
+
+    const input = document.getElementById("question");
+    const button = document.querySelector("#assistant .button");
+    const status = document.getElementById("status");
+
+    const question = input.value.trim();
+
+    if (!question) {
+        status.textContent = "Please type your question first.";
+        return;
+    }
+
+    const level = document.getElementById("level").value;
+
+    addMessage("You: " + question, "user");
+
+    input.value = "";
+    button.disabled = true;
+
+    status.textContent = "Preparing your educational answer...";
+
+    setTimeout(function() {
+
+        const answer = getAnswer(
+            question.toLowerCase(),
+            level
+        );
+
+        addMessage("VITAL AI: " + answer, "ai");
+
+        button.disabled = false;
+        status.textContent = "Answer ready.";
+
+    }, 700);
+
+}
+
+document.getElementById("question")
+.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        sendQuestion();
+    }
+
+});
+
+</script>
+
+</body>
+</html>

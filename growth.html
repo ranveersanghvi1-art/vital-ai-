@@ -1,0 +1,836 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VITAL AI | Growth & Development</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: #050505;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(circle at 15% 20%, #77777735, transparent 35%),
+      radial-gradient(circle at 85% 70%, #ffffff20, transparent 35%),
+      linear-gradient(135deg, #050505, #151515, #050505);
+    animation: glow 8s infinite alternate;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    opacity: .13;
+    pointer-events: none;
+    background-image:
+      linear-gradient(#ffffff22 1px, transparent 1px),
+      linear-gradient(90deg, #ffffff22 1px, transparent 1px);
+    background-size: 55px 55px;
+}
+
+@keyframes glow {
+    from { filter: brightness(.7); }
+    to { filter: brightness(1.3); }
+}
+
+header {
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #444;
+    background: #080808eF;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 4px;
+}
+
+.logo span { color: #888; }
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #bbb;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+nav a:hover { color: white; }
+
+.hero {
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero-content { max-width: 850px; }
+
+.tag {
+    letter-spacing: 5px;
+    color: #aaa;
+    font-size: 12px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 9vw, 95px);
+    margin: 25px 0;
+    letter-spacing: -4px;
+}
+
+.hero h1 span { color: #888; }
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    color: #bbb;
+    line-height: 1.8;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 25px;
+    margin-top: 28px;
+    background: white;
+    color: black;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #bbb;
+    transform: translateY(-3px);
+}
+
+.container {
+    width: 88%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.section {
+    margin: 70px 0;
+}
+
+.section-title {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #aaa;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.panel {
+    background: linear-gradient(145deg, #1b1b1b, #090909);
+    border: 1px solid #444;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 10px 40px #0008;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #181818;
+    border: 1px solid #444;
+    border-radius: 14px;
+    padding: 25px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: white;
+    box-shadow: 0 0 22px #ffffff20;
+}
+
+.card .icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+}
+
+.card h3 { margin-bottom: 12px; }
+
+.card p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.field { margin-bottom: 20px; }
+
+.field label {
+    display: block;
+    margin-bottom: 10px;
+    color: #ddd;
+    font-size: 14px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #555;
+    border-radius: 9px;
+    background: #080808;
+    color: white;
+    font-size: 15px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid #aaa;
+}
+
+.full {
+    width: 100%;
+}
+
+.result {
+    min-height: 180px;
+    padding: 23px;
+    border: 1px solid #555;
+    border-radius: 12px;
+    background: #202020;
+    color: #ccc;
+    line-height: 1.8;
+}
+
+.notice {
+    color: #bbb;
+    border-left: 3px solid white;
+    background: #202020;
+    padding: 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+.illustration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 220px;
+    background: radial-gradient(circle, #77777735, transparent 65%);
+}
+
+.person {
+    font-size: 100px;
+    filter: grayscale(1);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.chat {
+    height: 350px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 15px 0;
+}
+
+.message {
+    padding: 15px;
+    border-radius: 12px;
+    max-width: 90%;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.user {
+    align-self: flex-end;
+    color: black;
+    background: white;
+}
+
+.ai {
+    align-self: flex-start;
+    background: #242424;
+    border: 1px solid #555;
+}
+
+.suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.suggestions button {
+    background: #252525;
+    color: white;
+    border: 1px solid #555;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.suggestions button:hover {
+    background: #444;
+}
+
+footer {
+    text-align: center;
+    border-top: 1px solid #444;
+    padding: 35px 15px;
+    color: #888;
+}
+
+@media(max-width:700px) {
+    nav { display: none; }
+    .container { width: 92%; }
+    .profile-grid { grid-template-columns: 1fr; }
+    .panel { padding: 20px; }
+    .hero h1 { letter-spacing: -2px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">VITAL<span> AI</span></div>
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#topics">EXPLORE</a>
+        <a href="#profile">PROFILE</a>
+        <a href="#assistant">ASK AI</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag">YOUR PERSONAL HEALTH LEARNING SPACE</div>
+        <h1>GROWTH <span>&</span><br>DEVELOPMENT</h1>
+        <p>
+            Discover how your body develops.
+            Learn about nutrition, sleep, puberty,
+            fitness and healthy living with VITAL AI.
+        </p>
+        <a href="#profile" class="btn">CREATE YOUR PROFILE →</a>
+    </div>
+</section>
+
+<div class="container">
+
+<section class="section" id="topics">
+    <h2 class="section-title">Explore Your Health</h2>
+    <p class="subtitle">
+        Knowledge is the first step towards understanding your body.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">✦</div>
+            <h3>Growth Science</h3>
+            <p>Understand genetics, hormones and natural development.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">◈</div>
+            <h3>Nutrition</h3>
+            <p>Explore nutrients and balanced eating habits.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">☾</div>
+            <h3>Sleep</h3>
+            <p>Learn how sleep supports physical and mental health.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">◇</div>
+            <h3>Puberty</h3>
+            <p>Understand the changes that happen during adolescence.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⚡</div>
+            <h3>Fitness</h3>
+            <p>Discover the benefits of enjoyable physical activities.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">◎</div>
+            <h3>Healthy Lifestyle</h3>
+            <p>Build knowledge about everyday health habits.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="section" id="profile">
+
+    <h2 class="section-title">Your Growth Profile</h2>
+
+    <p class="subtitle">
+        Enter your details to create an educational profile.
+    </p>
+
+    <div class="panel profile-grid">
+
+        <div>
+            <div class="field">
+                <label for="age">Age (years)</label>
+                <input type="number" id="age"
+                    min="1" max="100" placeholder="Enter your age">
+            </div>
+
+            <div class="field">
+                <label for="height">Height (cm) – optional</label>
+                <input type="number" id="height"
+                    min="30" max="250" placeholder="Enter height in cm">
+            </div>
+
+            <div class="field">
+                <label for="weight">Weight (kg) – optional</label>
+                <input type="number" id="weight"
+                    min="1" max="400" placeholder="Enter weight in kg">
+            </div>
+
+            <button class="btn full" onclick="createProfile()">
+                CREATE MY PROFILE
+            </button>
+        </div>
+
+        <div>
+            <div class="illustration">
+                <div class="person">🧑</div>
+            </div>
+
+            <div class="result" id="profileResult">
+                <h3>Welcome to VITAL AI</h3>
+                Your educational growth profile will appear here.
+            </div>
+        </div>
+
+    </div>
+
+    <div class="notice">
+        Privacy and safety: Your details are processed in this
+        page only and are not sent to a server. Avoid entering
+        identifying personal information. This tool does not
+        calculate body-size categories or predict height.
+        A healthcare professional can assess growth using
+        appropriate age-specific charts over time.
+    </div>
+
+</section>
+
+<section class="section">
+    <h2 class="section-title">Healthy Development Guide</h2>
+    <p class="subtitle">
+        Learn about habits that support general health.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">🥗</div>
+            <h3>Balanced Nutrition</h3>
+            <p>
+                Eat a variety of foods, including fruits,
+                vegetables, grains, pulses and suitable protein sources.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💤</div>
+            <h3>Quality Sleep</h3>
+            <p>
+                Teenagers generally need 8–10 hours of sleep
+                each night for health and development.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🚴</div>
+            <h3>Daily Movement</h3>
+            <p>
+                Enjoy sports, cycling, walking and other
+                activities that support fitness.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💧</div>
+            <h3>Hydration</h3>
+            <p>
+                Drink water regularly and pay attention
+                to thirst, activity and weather.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="section" id="assistant">
+
+    <h2 class="section-title">VITAL AI Assistant</h2>
+
+    <p class="subtitle">
+        Ask questions about growth, nutrition, sleep,
+        puberty and general health.
+    </p>
+
+    <div class="panel">
+
+        <div class="field">
+            <label for="level">Learning Level</label>
+            <select id="level">
+                <option value="Easy">Easy</option>
+                <option value="Hard">Hard</option>
+                <option value="Extreme">Extreme Hard</option>
+            </select>
+        </div>
+
+        <h3>Suggested Questions</h3>
+
+        <div class="suggestions">
+            <button onclick="suggest('How does sleep help growth?')">
+                Sleep and growth
+            </button>
+
+            <button onclick="suggest('Why is protein important?')">
+                Protein
+            </button>
+
+            <button onclick="suggest('What happens during puberty?')">
+                Puberty
+            </button>
+
+            <button onclick="suggest('What is a balanced diet?')">
+                Nutrition
+            </button>
+
+            <button onclick="suggest('Why is exercise important?')">
+                Exercise
+            </button>
+        </div>
+
+        <div class="chat" id="chat">
+            <div class="message ai">
+                Hello! Welcome to VITAL AI.
+
+                Ask me an educational question about
+                growth, nutrition, sleep or development.
+            </div>
+        </div>
+
+        <textarea id="question"
+            maxlength="1000"
+            rows="3"
+            placeholder="Type your question here..."></textarea>
+
+        <button class="btn full" onclick="sendQuestion()">
+            SEND QUESTION →
+        </button>
+
+        <p id="status" style="color:#aaa;margin-top:12px;font-size:13px;"></p>
+
+    </div>
+
+</section>
+
+<section class="section">
+    <h2 class="section-title">Health Disclaimer</h2>
+
+    <div class="notice">
+        VITAL AI is an educational project, not a medical service.
+        It does not diagnose conditions or prescribe treatments.
+        Personal growth concerns should be discussed with a
+        qualified healthcare professional and a trusted adult.
+    </div>
+</section>
+
+</div>
+
+<footer>
+    <div class="logo">VITAL<span> AI</span></div>
+    <p style="margin-top:12px;">YOUR HEALTH. YOUR FUTURE.</p>
+    <p style="margin-top:10px;">Growth & Development Learning Centre</p>
+</footer>
+
+<script>
+
+// PROFILE
+
+function createProfile() {
+
+    const age = Number(document.getElementById("age").value);
+    const height = document.getElementById("height").value;
+    const weight = document.getElementById("weight").value;
+
+    const result = document.getElementById("profileResult");
+
+    if (!age || age < 1 || age > 100) {
+        result.textContent = "Please enter a valid age.";
+        return;
+    }
+
+    let stage = "";
+
+    if (age < 13) {
+        stage = "Child development";
+    } else if (age <= 17) {
+        stage = "Adolescent development";
+    } else {
+        stage = "Adult health";
+    }
+
+    let output = `
+        <h3>Your Profile</h3>
+        <p><b>Age:</b> ${age} years</p>
+        <p><b>Development stage:</b> ${stage}</p>
+    `;
+
+    if (height !== "") {
+        output += `<p><b>Height entered:</b> ${Number(height)} cm</p>`;
+    }
+
+    if (weight !== "") {
+        output += `<p><b>Weight entered:</b> ${Number(weight)} kg</p>`;
+    }
+
+    output += `
+        <hr style="border-color:#555;margin:15px 0;">
+        <b>Learning recommendation</b>
+        <p>Explore nutrition, sleep, movement and development
+        for your life stage.</p>
+        <p>Your measurements alone cannot determine whether
+        your growth is healthy. A healthcare professional
+        can interpret them using appropriate growth charts.</p>
+    `;
+
+    result.innerHTML = output;
+}
+
+// QUESTION ANSWERS
+
+const knowledge = [
+
+{
+    keys: ["sleep", "rest", "tired"],
+    answer: "Sleep supports memory, learning, emotional well-being and physical recovery. Teenagers generally need 8–10 hours of sleep each night."
+},
+
+{
+    keys: ["protein", "muscle"],
+    answer: "Protein is made of amino acids. It helps build and repair body tissues and supports many important body functions. Sources include pulses, beans, dairy, nuts and seeds."
+},
+
+{
+    keys: ["nutrition", "diet", "food", "eat", "balanced"],
+    answer: "A balanced diet includes a variety of foods. Carbohydrates provide energy, proteins support tissue repair, fats help cells function, and vitamins and minerals support essential processes."
+},
+
+{
+    keys: ["growth", "height", "tall", "genetic"],
+    answer: "Growth is influenced by genetics, hormones, nutrition, sleep and general health. Development varies from person to person. No food or exercise can guarantee a particular adult height."
+},
+
+{
+    keys: ["puberty", "adolescence"],
+    answer: "Puberty is a natural stage of development. Hormones cause physical and emotional changes. Its timing and pace vary between individuals."
+},
+
+{
+    keys: ["exercise", "sport", "fitness", "workout"],
+    answer: "Physical activity supports heart health, muscles, bones, balance and coordination. Enjoyable activities such as cycling, walking and sports can support general fitness."
+},
+
+{
+    keys: ["water", "hydration", "drink"],
+    answer: "Water supports digestion, circulation, temperature regulation and nutrient transport. Fluid needs vary with weather and physical activity."
+},
+
+{
+    keys: ["vitamin", "mineral", "calcium", "iron"],
+    answer: "Vitamins and minerals support many body functions. Calcium contributes to bone health, iron helps carry oxygen in blood, and vitamin D supports calcium absorption."
+},
+
+{
+    keys: ["brain", "memory", "concentration"],
+    answer: "The brain continues developing during adolescence. Sleep, learning, supportive relationships, nutrition and physical activity contribute to healthy brain function."
+},
+
+{
+    keys: ["skin", "acne", "pimple"],
+    answer: "Acne can occur when hair follicles become blocked by oil and dead skin cells. Gentle cleansing may help. Persistent or painful acne should be discussed with a dermatologist."
+},
+
+{
+    keys: ["immune", "immunity", "vaccine"],
+    answer: "The immune system helps protect the body from harmful microorganisms. Vaccination, hygiene, sleep and balanced nutrition support normal immune function."
+},
+
+{
+    keys: ["stress", "mental", "anxiety"],
+    answer: "Stress can affect feelings and concentration. Regular sleep, relaxing activities, breaks and talking to a trusted adult can support emotional well-being."
+},
+
+{
+    keys: ["heart", "blood", "circulation"],
+    answer: "The heart pumps blood throughout the body. Blood transports oxygen and nutrients to tissues and carries waste products away."
+},
+
+{
+    keys: ["bone", "skeleton"],
+    answer: "Bones support the body, protect organs and help movement. They also store minerals. Nutrition and regular physical activity support bone health."
+},
+
+{
+    keys: ["disease", "infection", "virus", "bacteria"],
+    answer: "Infections can be caused by microorganisms such as viruses and bacteria. Handwashing, safe food practices and appropriate vaccinations help prevent certain infections."
+},
+
+{
+    keys: ["healthy lifestyle", "healthy habit", "routine"],
+    answer: "A healthy lifestyle includes balanced nutrition, enjoyable physical activity, sufficient sleep, hydration, hygiene and emotional well-being."
+}
+
+];
+
+function suggest(text) {
+    document.getElementById("question").value = text;
+    document.getElementById("question").focus();
+}
+
+function addMessage(text, type) {
+    const chat = document.getElementById("chat");
+    const message = document.createElement("div");
+
+    message.className = "message " + type;
+    message.textContent = text;
+
+    chat.appendChild(message);
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function getAnswer(question, level) {
+
+    let bestAnswer = "";
+    let bestScore = 0;
+
+    for (const item of knowledge) {
+
+        let score = 0;
+
+        for (const key of item.keys) {
+            if (question.includes(key)) {
+                score += key.length > 5 ? 3 : 1;
+            }
+        }
+
+        if (score > bestScore) {
+            bestScore = score;
+            bestAnswer = item.answer;
+        }
+    }
+
+    if (!bestAnswer) {
+        return "I don't have a prepared answer for this topic yet. Try asking about growth, nutrition, sleep, puberty, exercise, bones or general health. For personal medical concerns, please speak with a healthcare professional.";
+    }
+
+    if (level === "Hard") {
+        bestAnswer += "\n\nFurther learning: These processes involve several body systems working together and can vary between individuals.";
+    }
+
+    if (level === "Extreme") {
+        bestAnswer += "\n\nAdvanced learning: Human development involves interactions between genetic information, hormones, metabolism and environmental factors. These processes are complex and change throughout life.";
+    }
+
+    return bestAnswer;
+}
+
+function sendQuestion() {
+
+    const input = document.getElementById("question");
+    const button = document.querySelector("#assistant .btn.full");
+    const status = document.getElementById("status");
+
+    const question = input.value.trim();
+
+    if (!question) {
+        status.textContent = "Please enter a question first.";
+        return;
+    }
+
+    const level = document.getElementById("level").value;
+
+    addMessage("You: " + question, "user");
+
+    input.value = "";
+    button.disabled = true;
+    status.textContent = "Preparing your answer...";
+
+    setTimeout(() => {
+
+        const answer = getAnswer(question.toLowerCase(), level);
+
+        addMessage("VITAL AI: " + answer, "ai");
+
+        button.disabled = false;
+        status.textContent = "Answer ready.";
+
+    }, 600);
+}
+
+</script>
+
+</body>
+</html>

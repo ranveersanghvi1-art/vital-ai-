@@ -1,0 +1,913 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VITAL AI | Nutrition Intelligence</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: #06120d;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(circle at 15% 15%, #00a86b55, transparent 35%),
+      radial-gradient(circle at 85% 25%, #c6a23b40, transparent 35%),
+      radial-gradient(circle at 50% 90%, #00ff9955, transparent 40%),
+      linear-gradient(135deg, #06120d, #102b1c, #050b08);
+    animation: glow 9s infinite alternate;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(#ffffff0b 1px, transparent 1px),
+      linear-gradient(90deg, #ffffff0b 1px, transparent 1px);
+    background-size: 55px 55px;
+}
+
+@keyframes glow {
+    from { filter: brightness(.75); }
+    to { filter: brightness(1.3); }
+}
+
+header {
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #06120dee;
+    border-bottom: 1px solid #ffffff30;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 4px;
+}
+
+.logo span {
+    background: linear-gradient(90deg, #b5ffca, #d8bd66);
+    background-clip: text;
+    color: transparent;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #c6d9cd;
+    font-size: 13px;
+}
+
+nav a:hover { color: #c8f7a5; }
+
+.hero {
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero-content { max-width: 850px; }
+
+.tag {
+    color: #b9e7bd;
+    letter-spacing: 5px;
+    font-size: 12px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 9vw, 95px);
+    margin: 25px 0;
+    letter-spacing: -3px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #a8ffb5, #e6c76b);
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    color: #bfd1c5;
+    line-height: 1.8;
+}
+
+.button {
+    display: inline-block;
+    border: none;
+    padding: 15px 25px;
+    margin-top: 25px;
+    border-radius: 9px;
+    background: linear-gradient(90deg, #00a86b, #b99a40);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px #00ff9966;
+}
+
+.container {
+    width: 88%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.section { margin: 75px 0; }
+
+.section-title {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #b8cbbd;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.panel {
+    background: linear-gradient(145deg, #153b27ee, #091b12ee);
+    border: 1px solid #ffffff30;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 45px #0007;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    padding: 25px;
+    border-radius: 16px;
+    background: #ffffff0d;
+    border: 1px solid #ffffff30;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #b9e7bd;
+    box-shadow: 0 0 25px #00ff9933;
+}
+
+.icon {
+    font-size: 35px;
+    margin-bottom: 17px;
+}
+
+.card h3 { margin-bottom: 12px; }
+
+.card p {
+    color: #c0d3c4;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.field { margin-bottom: 20px; }
+
+.field label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #e0eee2;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 15px;
+    border-radius: 9px;
+    border: 1px solid #64836d;
+    background: #07150d;
+    color: white;
+    font-size: 15px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid #9df5ae;
+}
+
+.result {
+    background: #ffffff0d;
+    border: 1px solid #ffffff30;
+    border-radius: 13px;
+    padding: 23px;
+    min-height: 180px;
+    color: #d3e3d7;
+    line-height: 1.8;
+}
+
+.food-art {
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, #b4e5a344, transparent 65%);
+}
+
+.food-art div {
+    font-size: 100px;
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.suggestions button {
+    padding: 11px 14px;
+    background: #17452c;
+    border: 1px solid #689b70;
+    border-radius: 9px;
+    color: white;
+    cursor: pointer;
+}
+
+.suggestions button:hover { background: #286a42; }
+
+.chat {
+    height: 380px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 15px 0;
+}
+
+.message {
+    max-width: 90%;
+    padding: 16px;
+    border-radius: 13px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.user {
+    align-self: flex-end;
+    background: linear-gradient(90deg, #00a86b, #a28a38);
+    color: white;
+}
+
+.ai {
+    align-self: flex-start;
+    background: #173b27;
+    border: 1px solid #62856b;
+    color: #effff1;
+}
+
+.notice {
+    background: #183524;
+    border-left: 4px solid #b9df85;
+    border-radius: 10px;
+    padding: 20px;
+    line-height: 1.8;
+    color: #d4e6d7;
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    border-top: 1px solid #ffffff30;
+    color: #a5b8a9;
+}
+
+@media(max-width:700px) {
+    nav { display: none; }
+    .container { width: 92%; }
+    .profile-grid { grid-template-columns: 1fr; }
+    .panel { padding: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">VITAL<span> AI</span></div>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#topics">NUTRITION</a>
+        <a href="#profile">PROFILE</a>
+        <a href="#assistant">ASK AI</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag">VITAL AI / NUTRITION INTELLIGENCE</div>
+
+        <h1>FOOD <span>&</span><br>NUTRITION</h1>
+
+        <p>
+            Discover the science of food, nutrients and
+            balanced eating. Understand how nutrition supports
+            energy, growth and overall well-being.
+        </p>
+
+        <a href="#profile" class="button">
+            EXPLORE NUTRITION →
+        </a>
+    </div>
+</section>
+
+<div class="container">
+
+<section class="section" id="topics">
+
+    <h2 class="section-title">Explore Nutrition</h2>
+
+    <p class="subtitle">
+        Learn about the nutrients that help the human body function.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">🥚</div>
+            <h3>Proteins</h3>
+            <p>Learn about amino acids, tissue repair and protein sources.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🍚</div>
+            <h3>Carbohydrates</h3>
+            <p>Understand the body's important source of energy.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🥑</div>
+            <h3>Healthy Fats</h3>
+            <p>Discover the role of fats in cells and body functions.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🍊</div>
+            <h3>Vitamins</h3>
+            <p>Explore vitamins and their different functions.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🥬</div>
+            <h3>Minerals</h3>
+            <p>Learn about calcium, iron, zinc and other minerals.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💧</div>
+            <h3>Hydration</h3>
+            <p>Understand why water is essential for the body.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section" id="profile">
+
+    <h2 class="section-title">Nutrition Learning Profile</h2>
+
+    <p class="subtitle">
+        Tell VITAL AI which nutrition topics you want to explore.
+    </p>
+
+    <div class="panel profile-grid">
+
+        <div>
+
+            <div class="field">
+                <label for="age">Age group</label>
+
+                <select id="age">
+                    <option value="">Select age group</option>
+                    <option>Under 13 years</option>
+                    <option>13–17 years</option>
+                    <option>18 years and above</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="interest">Nutrition interest</label>
+
+                <select id="interest">
+                    <option value="">Choose a topic</option>
+                    <option>Balanced eating</option>
+                    <option>Proteins</option>
+                    <option>Vitamins and minerals</option>
+                    <option>Vegetarian nutrition</option>
+                    <option>Hydration</option>
+                    <option>Food science</option>
+                </select>
+            </div>
+
+            <button class="button" onclick="createProfile()">
+                CREATE MY PROFILE
+            </button>
+
+        </div>
+
+        <div>
+
+            <div class="food-art">
+                <div>🥗</div>
+            </div>
+
+            <div class="result" id="profileResult">
+                <h3>Welcome to Nutrition Intelligence</h3>
+                Your nutrition learning profile will appear here.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <h2 class="section-title">Nutrition Knowledge Centre</h2>
+
+    <p class="subtitle">
+        Understand the science behind the food we eat.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Macronutrients</h3>
+            <p>
+                Carbohydrates, proteins and fats are nutrients
+                needed in relatively large amounts.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Micronutrients</h3>
+            <p>
+                Vitamins and minerals support many important
+                processes in the human body.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Fibre</h3>
+            <p>
+                Dietary fibre supports digestion and gut health.
+                Fruits, vegetables, pulses and whole grains contain fibre.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Balanced Eating</h3>
+            <p>
+                Eating a variety of foods helps provide
+                different nutrients.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section" id="assistant">
+
+    <h2 class="section-title">VITAL AI Nutrition Assistant</h2>
+
+    <p class="subtitle">
+        Ask questions about food, nutrients, digestion and nutrition science.
+    </p>
+
+    <div class="panel">
+
+        <div class="field">
+            <label for="level">Learning Level</label>
+
+            <select id="level">
+                <option value="Easy">Easy</option>
+                <option value="Hard">Hard</option>
+                <option value="Extreme">Extreme Hard</option>
+            </select>
+        </div>
+
+        <h3>Suggested Questions</h3>
+
+        <div class="suggestions">
+
+            <button onclick="suggest('Why is protein important?')">Protein</button>
+            <button onclick="suggest('What are carbohydrates?')">Carbohydrates</button>
+            <button onclick="suggest('Why do we need vitamins?')">Vitamins</button>
+            <button onclick="suggest('What is iron used for?')">Iron</button>
+            <button onclick="suggest('Why is water important?')">Water</button>
+            <button onclick="suggest('What is fibre?')">Fibre</button>
+            <button onclick="suggest('What is a balanced diet?')">Balanced diet</button>
+
+        </div>
+
+        <div class="chat" id="chat">
+
+            <div class="message ai">
+                Hello! I am VITAL AI Nutrition Assistant.
+
+                Ask me about food, proteins, vitamins,
+                minerals, hydration or nutrition science.
+
+                Let's explore how nutrition works!
+            </div>
+
+        </div>
+
+        <textarea id="question"
+            maxlength="1000"
+            rows="4"
+            placeholder="Type your nutrition question here..."></textarea>
+
+        <button class="button" style="width:100%;"
+            onclick="sendQuestion()">
+            ASK VITAL AI →
+        </button>
+
+        <p id="status" style="color:#b8cbbd;margin-top:12px;"></p>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <h2 class="section-title">Important Health Information</h2>
+
+    <div class="notice">
+        VITAL AI provides educational nutrition information.
+        It does not prescribe diets, calculate individual
+        nutritional requirements or recommend restrictive eating.
+
+        Individual nutrition needs vary with age, development,
+        activity, health and other factors. For personal dietary
+        concerns, speak with a qualified healthcare professional
+        or registered dietitian.
+    </div>
+
+</section>
+
+</div>
+
+<footer>
+    <div class="logo">VITAL<span> AI</span></div>
+    <p style="margin-top:12px;">YOUR HEALTH. YOUR FUTURE.</p>
+    <p style="margin-top:10px;">Nutrition & Healthy Eating Learning Centre</p>
+</footer>
+
+<script>
+
+// PROFILE
+
+function createProfile() {
+
+    const age = document.getElementById("age").value;
+    const interest = document.getElementById("interest").value;
+
+    const result = document.getElementById("profileResult");
+
+    if (!age || !interest) {
+        result.textContent = "Please select your age group and nutrition interest.";
+        return;
+    }
+
+    result.innerHTML = `
+        <h3>Your Nutrition Learning Profile</h3>
+        <p><b>Age group:</b> ${age}</p>
+        <p><b>Interest:</b> ${interest}</p>
+        <hr style="border-color:#777;margin:13px 0;">
+        <p>Welcome! Explore the nutrition knowledge centre
+        and ask VITAL AI your questions.</p>
+    `;
+}
+
+
+// KNOWLEDGE BANK
+
+const knowledge = [
+
+{
+keys:["protein","proteins","amino acid"],
+answer:"Proteins are made of amino acids. They help build and repair body tissues and are used to make enzymes, hormones and other important molecules. Food sources include pulses, beans, dairy, soy, nuts and seeds."
+},
+
+{
+keys:["carbohydrate","carbohydrates","carbs"],
+answer:"Carbohydrates are an important energy source. They are found in foods such as rice, wheat, fruits, potatoes and grains. The body breaks many carbohydrates down into glucose."
+},
+
+{
+keys:["fat","fats","lipid"],
+answer:"Fats provide energy, help build cell membranes, support hormone production and help the body absorb vitamins A, D, E and K. Nuts, seeds, oils and dairy products can contain fats."
+},
+
+{
+keys:["vitamin","vitamins"],
+answer:"Vitamins are micronutrients needed for normal body functions. For example, vitamin A supports vision, vitamin C supports tissue formation, vitamin D supports calcium absorption and vitamin K contributes to blood clotting."
+},
+
+{
+keys:["iron"],
+answer:"Iron is a mineral used to make haemoglobin, a protein in red blood cells that carries oxygen. Food sources include pulses, beans, leafy vegetables and iron-fortified foods."
+},
+
+{
+keys:["calcium"],
+answer:"Calcium is important for bones and teeth. It also contributes to muscle contraction, nerve signalling and blood clotting. Dairy foods and some fortified alternatives provide calcium."
+},
+
+{
+keys:["fibre","fiber"],
+answer:"Dietary fibre is found in plant foods. It supports digestion and helps maintain bowel regularity. Fruits, vegetables, pulses, nuts and whole grains are useful sources."
+},
+
+{
+keys:["water","hydration"],
+answer:"Water supports digestion, circulation, temperature regulation and nutrient transport. The body's fluid needs vary with activity, weather and individual circumstances."
+},
+
+{
+keys:["balanced diet","healthy diet","healthy eating"],
+answer:"A balanced diet includes a variety of foods such as grains, pulses, fruits, vegetables, protein-rich foods and suitable sources of fats. Variety helps provide different nutrients."
+},
+
+{
+keys:["vegetarian","vegetarian food"],
+answer:"A vegetarian eating pattern can provide a wide range of nutrients through pulses, beans, lentils, dairy foods, soy, nuts, seeds, grains, fruits and vegetables. Attention to nutrients such as vitamin B12 and iron can be important."
+},
+
+{
+keys:["vitamin b12","b12"],
+answer:"Vitamin B12 is needed for healthy nerve function and red blood cell formation. It is naturally found mainly in animal-derived foods. People following vegetarian or vegan diets may need advice about fortified foods or supplements from a healthcare professional."
+},
+
+{
+keys:["vitamin d"],
+answer:"Vitamin D helps the body absorb calcium and supports bone health. The body can produce vitamin D through sunlight exposure, and some foods are fortified with it."
+},
+
+{
+keys:["vitamin c"],
+answer:"Vitamin C supports collagen formation, wound healing and normal immune function. Citrus fruits, guava, tomatoes and many vegetables contain vitamin C."
+},
+
+{
+keys:["digestion","digest"],
+answer:"Digestion breaks food into smaller substances that the body can absorb and use. It involves organs such as the mouth, stomach, small intestine and large intestine."
+},
+
+{
+keys:["metabolism"],
+answer:"Metabolism describes the chemical processes that occur in the body to maintain life. These processes help convert nutrients into energy and build or repair body tissues."
+},
+
+{
+keys:["calorie","calories","energy"],
+answer:"Calories are units used to measure energy. Foods provide energy in different amounts, and the body uses energy for movement, growth and essential functions."
+},
+
+{
+keys:["sugar","sugars"],
+answer:"Sugars are carbohydrates. They occur naturally in foods such as fruit and milk, and can also be added to foods and drinks. A varied eating pattern is useful for general health."
+},
+
+{
+keys:["salt","sodium"],
+answer:"Sodium is an essential mineral that helps regulate fluid balance and nerve and muscle function. Too much sodium over time can contribute to high blood pressure."
+},
+
+{
+keys:["zinc"],
+answer:"Zinc is a mineral involved in immune function, growth, wound healing and many enzyme reactions. Pulses, nuts, seeds and dairy foods can provide zinc."
+},
+
+{
+keys:["omega","omega 3"],
+answer:"Omega-3 fatty acids are a group of fats involved in cell membranes and other body functions. Sources include certain seeds, walnuts and some fortified foods."
+},
+
+{
+keys:["antioxidant","antioxidants"],
+answer:"Antioxidants are substances that help protect cells from oxidative damage. Many fruits, vegetables and plant foods contain antioxidant compounds."
+},
+
+{
+keys:["probiotic","probiotics"],
+answer:"Probiotics are live microorganisms that may provide health benefits when consumed in adequate amounts. Some yoghurts and fermented foods contain them."
+},
+
+{
+keys:["prebiotic","prebiotics"],
+answer:"Prebiotics are substances, often types of dietary fibre, that certain beneficial gut microorganisms can use as food."
+},
+
+{
+keys:["gut health","microbiome"],
+answer:"The gut microbiome is the community of microorganisms living in the digestive tract. Diet, environment and other factors can influence it. Fibre-rich plant foods support a varied diet."
+},
+
+{
+keys:["malnutrition"],
+answer:"Malnutrition refers to problems caused by too little, too much or an imbalance of energy and nutrients. It can affect people in different ways and needs appropriate professional assessment."
+},
+
+{
+keys:["food allergy","allergy"],
+answer:"A food allergy is an immune reaction to a food substance. Reactions can vary. Breathing difficulty or swelling of the tongue or throat requires emergency medical help."
+},
+
+{
+keys:["food poisoning"],
+answer:"Food poisoning can occur after consuming contaminated food or drink. Safe food handling, clean preparation surfaces, proper cooking and appropriate storage help reduce risk."
+},
+
+{
+keys:["food label","nutrition label"],
+answer:"Nutrition labels provide information such as serving size, energy, nutrients and ingredients. Reading them can help people understand what a packaged food contains."
+},
+
+{
+keys:["fruit","fruits"],
+answer:"Fruits provide vitamins, minerals, fibre and water. Different fruits contain different nutrients, so eating a variety is useful."
+},
+
+{
+keys:["vegetable","vegetables"],
+answer:"Vegetables provide fibre, vitamins, minerals and plant compounds. Different colours can indicate different plant nutrients."
+},
+
+{
+keys:["junk food","processed food"],
+answer:"Highly processed foods can vary in nutritional content. Some are high in salt, added sugar or saturated fat. They can be enjoyed in context, while a varied eating pattern remains important."
+},
+
+{
+keys:["growth","nutrition and growth"],
+answer:"Nutrition supports normal growth and development by providing energy, protein, vitamins and minerals. Growth is influenced by many factors, including genetics, hormones and general health."
+}
+
+];
+
+function suggest(text) {
+    document.getElementById("question").value = text;
+    document.getElementById("question").focus();
+}
+
+function addMessage(text, type) {
+
+    const chat = document.getElementById("chat");
+    const message = document.createElement("div");
+
+    message.className = "message " + type;
+    message.textContent = text;
+
+    chat.appendChild(message);
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function getAnswer(question, level) {
+
+    let bestAnswer = "";
+    let bestScore = 0;
+
+    for (const item of knowledge) {
+
+        let score = 0;
+
+        for (const keyword of item.keys) {
+
+            if (question.includes(keyword)) {
+                score += keyword.length > 5 ? 3 : 1;
+            }
+
+        }
+
+        if (score > bestScore) {
+            bestScore = score;
+            bestAnswer = item.answer;
+        }
+
+    }
+
+    if (!bestAnswer) {
+        return "I don't have a prepared answer for that exact question yet. Try asking about proteins, carbohydrates, fats, vitamins, minerals, digestion, fibre, hydration or vegetarian nutrition. For personal nutrition advice, speak with a qualified dietitian or healthcare professional.";
+    }
+
+    if (level === "Hard") {
+        bestAnswer += "\n\nFurther learning: Nutrients work together in complex metabolic pathways. Their absorption and use can depend on other nutrients and individual factors.";
+    }
+
+    if (level === "Extreme") {
+        bestAnswer += "\n\nAdvanced learning: Nutrient metabolism involves digestion, absorption, transport, cellular uptake, enzymatic reactions and regulation by hormones. These processes work together to maintain physiological balance.";
+    }
+
+    return bestAnswer;
+}
+
+function sendQuestion() {
+
+    const input = document.getElementById("question");
+    const button = document.querySelector("#assistant .button");
+    const status = document.getElementById("status");
+
+    const question = input.value.trim();
+
+    if (!question) {
+        status.textContent = "Please type a question first.";
+        return;
+    }
+
+    const level = document.getElementById("level").value;
+
+    addMessage("You: " + question, "user");
+
+    input.value = "";
+    button.disabled = true;
+
+    status.textContent = "Preparing your educational answer...";
+
+    setTimeout(function() {
+
+        const answer = getAnswer(question.toLowerCase(), level);
+
+        addMessage("VITAL AI: " + answer, "ai");
+
+        button.disabled = false;
+        status.textContent = "Answer ready.";
+
+    }, 700);
+
+}
+
+document.getElementById("question")
+.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        sendQuestion();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
